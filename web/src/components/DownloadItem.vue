@@ -7,6 +7,7 @@ const state = ref('checking') // checking | ready | loading | done | error
 const message = ref('')
 const received = ref(0)
 let controller
+const fileUrl = () => import.meta.env.BASE_URL + props.release.url.replace(/^\//, '')
 
 const size = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1024).toFixed(1) + ' KB')
 const percent = computed(() => Math.min(100, Math.floor((received.value / props.release.size) * 100)))
@@ -21,7 +22,7 @@ async function check() {
   state.value = 'checking'
   try {
     if (!r.url || !r.version || !r.size || !r.sha256) return fail('Data rilis tidak lengkap.')
-    const res = await fetch(r.url, { method: 'HEAD', cache: 'no-store' })
+    const res = await fetch(fileUrl(), { method: 'HEAD', cache: 'no-store' })
     const type = res.headers.get('content-type') || ''
     const length = Number(res.headers.get('content-length'))
     if (!res.ok || type.includes('text/html')) return fail('File tidak ditemukan di server.')
@@ -41,7 +42,7 @@ async function download() {
   const watch = () => { clearTimeout(stall); stall = setTimeout(() => controller.abort('stall'), 30000) }
   try {
     watch()
-    const res = await fetch(r.url, { signal: controller.signal, cache: 'no-store' })
+    const res = await fetch(fileUrl(), { signal: controller.signal, cache: 'no-store' })
     if (!res.ok || (res.headers.get('content-type') || '').includes('text/html')) return fail('File tidak ditemukan di server.')
     const reader = res.body.getReader()
     const chunks = []

@@ -10,7 +10,7 @@ export function openDb() {
     req.onupgradeneeded = () => {
       for (const s of STORES) req.result.createObjectStore(s, { keyPath: 'id' })
       const products = req.transaction.objectStore('products')
-      SEED_PRODUCTS.forEach((p) => products.put(p))
+      SEED_PRODUCTS.forEach((p) => products.put({ ...p, image: import.meta.env.BASE_URL + p.image.slice(1) }))
     }
     req.onsuccess = () => {
       req.result.onversionchange = () => { req.result.close(); opening = null }

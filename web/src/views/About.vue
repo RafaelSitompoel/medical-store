@@ -1,4 +1,5 @@
 <script setup>
+const base = import.meta.env.BASE_URL
 import { Search, ShoppingCart, ClipboardCheck, ShieldCheck } from '@lucide/vue'
 import PageHead from '../components/PageHead.vue'
 const steps = [
@@ -17,7 +18,7 @@ const steps = [
         <p>Kami menyediakan obat bebas, vitamin, suplemen, alat kesehatan, perawatan tubuh, dan perlengkapan medis dalam satu katalog yang rapi.</p>
         <p>Setiap produk menampilkan harga dan stok yang jelas, sehingga Anda tahu apa yang tersedia sebelum memesan.</p>
       </div>
-      <div v-reveal class="stage rounded-[2rem] p-6"><img src="/images/stetoskop.webp" alt="Stetoskop" class="float mx-auto w-full max-w-sm" /></div>
+      <div v-reveal class="stage rounded-[2rem] p-6"><img :src="base + 'images/stetoskop.webp'" alt="Stetoskop" class="float mx-auto w-full max-w-sm" /></div>
     </div>
     <h2 class="h2 mt-20 mb-8">Cara memesan</h2>
     <ol class="grid gap-4 md:grid-cols-3">

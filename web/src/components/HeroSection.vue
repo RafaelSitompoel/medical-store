@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { ArrowRight } from '@lucide/vue'
 
+const base = import.meta.env.BASE_URL
 const hero = ref()
 let frame = 0, mx = 0, my = 0
 const still = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -52,7 +53,7 @@ const objects = [
       <div class="rise relative mx-auto aspect-square w-full max-w-[600px]" style="animation-delay: .15s">
         <div class="absolute inset-[9%] rounded-full border border-white/80 bg-white/45 shadow-2xl shadow-medical/10 backdrop-blur-md" />
         <div v-for="[img, alt, pos, depth, t] in objects" :key="img" class="layer absolute" :class="pos" :style="{ '--d': depth }">
-          <img :src="`/images/${img}.webp`" :alt="alt" width="720" height="720" class="float w-full drop-shadow-2xl" :style="{ '--t': t + 's' }" />
+          <img :src="`${base}images/${img}.webp`" :alt="alt" width="720" height="720" class="float w-full drop-shadow-2xl" :style="{ '--t': t + 's' }" />
         </div>
       </div>
     </div>

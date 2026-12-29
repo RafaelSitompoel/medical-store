@@ -1,7 +1,7 @@
 // Konfigurasi terpusat halaman Download.
 // Daftar file yang SUDAH TERSEDIA ada di public/downloads/manifest.json
 // (diisi oleh: node tools/add-release.mjs <id> <file> <versi>). Hanya file yang ada di sana yang ditampilkan.
-export const MANIFEST_URL = '/downloads/manifest.json'
+export const MANIFEST_URL = import.meta.env?.BASE_URL ? import.meta.env.BASE_URL + 'downloads/manifest.json' : '/downloads/manifest.json'
 
 export const PLATFORMS = [
   { os: 'Windows', note: 'Windows 10 dan 11 64-bit. Versi 32-bit tidak disediakan.', items: [

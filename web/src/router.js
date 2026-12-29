@@ -5,7 +5,7 @@ const page = (path, name, title) => ({ path, name, meta: { title }, component: v
 const views = import.meta.glob(['./views/*.vue', '!./views/Home.vue'])
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'Home', component: Home, meta: { title: 'Toko Obat & Alat Kesehatan' } },
     page('/shop', 'Shop', 'Shop'),

@@ -1,4 +1,5 @@
 <script setup>
+const base = import.meta.env.BASE_URL
 import { onMounted, ref } from 'vue'
 import { RotateCcw } from '@lucide/vue'
 import { PLATFORMS, MANIFEST_URL } from '../data/downloads'
@@ -24,7 +25,7 @@ onMounted(load)
 <template>
   <PageHead title="Download Medical Store Application" text="Install aplikasi Medical Store pada perangkat Windows, Linux, dan macOS untuk pengalaman penggunaan desktop yang lebih nyaman." />
   <div class="container-x py-10">
-    <img src="/images/app-icon.svg" alt="Ikon aplikasi Medical Store" class="mb-6 size-20" />
+    <img :src="base + 'images/app-icon.svg'" alt="Ikon aplikasi Medical Store" class="mb-6 size-20" />
     <div v-if="error" role="alert" class="card p-6 text-center">
       <p class="mb-3 font-bold text-red-600">{{ error }}</p>
       <button class="btn-primary" @click="load"><RotateCcw :size="17" />Retry</button>
