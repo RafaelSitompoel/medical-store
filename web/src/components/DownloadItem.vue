@@ -7,7 +7,7 @@ const state = ref('checking') // checking | ready | loading | done | error
 const message = ref('')
 const received = ref(0)
 let controller
-const fileUrl = () => import.meta.env.BASE_URL + props.release.url.replace(/^\//, '')
+const fileUrl = () => import.meta.env.BASE_URL + props.release.url.replace(/^\//, '') + '?v=' + props.release.sha256.slice(0, 12)
 
 const size = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1024).toFixed(1) + ' KB')
 const percent = computed(() => Math.min(100, Math.floor((received.value / props.release.size) * 100)))
@@ -24,7 +24,10 @@ async function check() {
     if (!r.url || !r.version || !r.size || !r.sha256) return fail('Data rilis tidak lengkap.')
     const res = await fetch(fileUrl(), { method: 'HEAD', cache: 'no-store' })
     const type = res.headers.get('content-type') || ''
-    const length = Number(res.headers.get('content-length'))
+    // Bila server mengompres kiriman, Content-Length bukan ukuran file asli.
+    // Ukuran dan checksum tetap diperiksa setelah file selesai diunduh.
+    const encoded = res.headers.get('content-encoding')
+    const length = encoded && encoded !== 'identity' ? 0 : Number(res.headers.get('content-length'))
     if (!res.ok || type.includes('text/html')) return fail('File tidak ditemukan di server.')
     if (length && length !== r.size) return fail('Ukuran file di server tidak sesuai data rilis.')
     state.value = 'ready'

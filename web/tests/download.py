@@ -1,6 +1,6 @@
 """Uji halaman Download (jalankan setelah npm run build && npm run preview).
 File uji dan manifest uji disuntikkan lewat route interception, tidak ikut dirilis."""
-import hashlib, json, sys
+import gzip, hashlib, json, sys
 from playwright.sync_api import sync_playwright, expect
 BASE = "http://localhost:4173"
 failed, errors = [], []
@@ -30,10 +30,14 @@ with sync_playwright() as p:
         head = route.request.method == "HEAD"
         if mode["m"] == "missing": return route.fulfill(status=404, body="")
         if mode["m"] == "drop" and not head: return route.abort("connectionreset")
+        if mode["m"] == "gzip":
+            body = gzip.compress(data)
+            return route.fulfill(status=200, body=b"" if head else body, content_type="application/zip",
+                                 headers={"content-encoding": "gzip", "content-length": str(len(body))})
         body = data[:-10] + b"x" * 10 if mode["m"] == "corrupt" else data
         route.fulfill(status=200, body=body, content_type="application/zip")
     pg.route("**/downloads/manifest.json", lambda r: r.fulfill(json={"releases": {"win-portable": rel}}))
-    pg.route("**/downloads/uji.zip", file)
+    pg.route("**/downloads/uji.zip*", file)
     pg.goto(BASE + "/download"); card = pg.locator("[data-test=dl-win-portable]")
     expect(card).to_contain_text("File tidak ditemukan"); check("file hilang terdeteksi", True)
     mode["m"] = "drop"; card.locator("[data-test=retry]").click(); card.locator("[data-test=download]").click()
@@ -44,6 +48,8 @@ with sync_playwright() as p:
     check("info versi, ukuran, arsitektur, tanggal", all(t in card.inner_text() for t in ("0.0.1", "1.0 MB", "x64", "28 Desember 2026")))
     with pg.expect_download() as d: card.locator("[data-test=download]").click()
     check("unduhan sama persis dengan sumber", open(d.value.path(), "rb").read() == data and d.value.suggested_filename == "uji.zip")
+    mode["m"] = "gzip"; pg.reload()
+    expect(card.locator("[data-test=download]")).to_be_visible(); check("kiriman terkompresi tidak dianggap rusak", True)
     check(f"tanpa error JavaScript {errors}", not errors)
     b.close()
 sys.exit(1 if failed else 0)
