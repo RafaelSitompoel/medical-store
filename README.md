@@ -6,7 +6,7 @@
 - `.github/workflows/build.yml` — build + uji di Windows, Linux, macOS
 
 ## Mengambil installer
-Tab **Actions** > run terbaru yang hijau > **Artifacts**:
+Halaman **Releases** untuk tiap installer. Alternatif: tab **Actions** > run terbaru yang hijau > **Artifacts**:
 `Release` (semua installer) dan `website` (situs siap unggah, halaman Download sudah terisi).
 
 ## Catatan
