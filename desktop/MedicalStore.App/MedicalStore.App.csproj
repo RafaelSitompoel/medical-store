@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MedicalStore</AssemblyName>
+    <RootNamespace>MedicalStore.App</RootNamespace>
+    <Product>MedicalStore</Product>
+    <Company>SehatKita</Company>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>../../branding/application.ico</ApplicationIcon>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.*" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.*" />
+    <ProjectReference Include="../MedicalStore.Core/MedicalStore.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="../../web/public/images/*.webp" Link="Assets/%(Filename).webp" />
+    <AvaloniaResource Include="../../branding/application.png" Link="Assets/application.png" />
+  </ItemGroup>
+</Project>

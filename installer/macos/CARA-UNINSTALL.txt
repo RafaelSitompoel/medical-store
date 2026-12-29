@@ -1,0 +1,4 @@
+Pasang   : seret MedicalStore ke folder Applications.
+Pertama  : bila diblokir, buka System Settings > Privacy & Security > Open Anyway.
+Uninstall: hapus /Applications/MedicalStore.app
+Data     : ~/Library/Application Support/MedicalStore (hapus manual bila ingin membuang semua data)

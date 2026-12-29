@@ -1,0 +1,200 @@
+[
+ {
+  "id": "paracetamol",
+  "name": "Paracetamol 500 mg",
+  "category": "Obat Bebas",
+  "price": 8000,
+  "stock": 60,
+  "description": "Tablet pereda nyeri dan penurun demam.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "vitamin-c",
+  "name": "Vitamin C 500 mg",
+  "category": "Vitamin",
+  "price": 45000,
+  "stock": 35,
+  "description": "Tablet vitamin C, isi 30.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "tensimeter",
+  "name": "Tensimeter Digital",
+  "category": "Alat Kesehatan",
+  "price": 325000,
+  "stock": 8,
+  "description": "Pengukur tekanan darah lengan atas dengan layar digital.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "obat-batuk",
+  "name": "Sirup Obat Batuk 100 ml",
+  "category": "Obat Bebas",
+  "price": 24000,
+  "stock": 25,
+  "description": "Sirup untuk membantu meredakan batuk.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "omega-3",
+  "name": "Omega-3 Minyak Ikan",
+  "category": "Suplemen",
+  "price": 119000,
+  "stock": 18,
+  "description": "Softgel minyak ikan, isi 60.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "termometer",
+  "name": "Termometer Digital",
+  "category": "Alat Kesehatan",
+  "price": 48000,
+  "stock": 22,
+  "description": "Termometer dengan pembacaan angka yang jelas.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "multivitamin",
+  "name": "Multivitamin Harian",
+  "category": "Vitamin",
+  "price": 68000,
+  "stock": 30,
+  "description": "Kapsul multivitamin, isi 30.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "masker",
+  "name": "Masker Medis 3 Lapis",
+  "category": "Produk Medis",
+  "price": 35000,
+  "stock": 50,
+  "description": "Masker sekali pakai, isi 50 lembar.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "antasida",
+  "name": "Antasida Suspensi 60 ml",
+  "category": "Obat Bebas",
+  "price": 12000,
+  "stock": 28,
+  "description": "Suspensi untuk keluhan asam lambung.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "oralit",
+  "name": "Oralit (3 sachet)",
+  "category": "Obat Bebas",
+  "price": 5000,
+  "stock": 80,
+  "description": "Garam rehidrasi oral untuk mengganti cairan tubuh.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "vitamin-d3",
+  "name": "Vitamin D3 1000 IU",
+  "category": "Vitamin",
+  "price": 79000,
+  "stock": 20,
+  "description": "Kapsul vitamin D3, isi 60.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "probiotik",
+  "name": "Probiotik Kapsul",
+  "category": "Suplemen",
+  "price": 135000,
+  "stock": 12,
+  "description": "Suplemen probiotik, isi 30 kapsul.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "zinc",
+  "name": "Zinc 10 mg",
+  "category": "Suplemen",
+  "price": 32000,
+  "stock": 0,
+  "description": "Tablet zinc, isi 30.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "oximeter",
+  "name": "Pulse Oximeter",
+  "category": "Alat Kesehatan",
+  "price": 145000,
+  "stock": 10,
+  "description": "Pengukur saturasi oksigen dan denyut nadi di ujung jari.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "stetoskop",
+  "name": "Stetoskop Klasik",
+  "category": "Alat Kesehatan",
+  "price": 189000,
+  "stock": 6,
+  "description": "Stetoskop satu sisi untuk pemeriksaan dasar.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "lotion",
+  "name": "Body Lotion Pelembap 250 ml",
+  "category": "Perawatan Tubuh",
+  "price": 39000,
+  "stock": 24,
+  "description": "Pelembap untuk membantu menjaga kelembapan kulit.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "hand-sanitizer",
+  "name": "Hand Sanitizer 250 ml",
+  "category": "Perawatan Tubuh",
+  "price": 27000,
+  "stock": 40,
+  "description": "Pembersih tangan tanpa bilas.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "sunscreen",
+  "name": "Sunscreen SPF 30 50 ml",
+  "category": "Perawatan Tubuh",
+  "price": 56000,
+  "stock": 16,
+  "description": "Tabir surya untuk pemakaian harian.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "p3k",
+  "name": "Kotak P3K",
+  "category": "Produk Medis",
+  "price": 98000,
+  "stock": 9,
+  "description": "Kotak penyimpanan perlengkapan pertolongan pertama.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "kasa",
+  "name": "Kasa Gulung 5 cm",
+  "category": "Produk Medis",
+  "price": 9000,
+  "stock": 45,
+  "description": "Kasa gulung untuk membalut luka.",
+  "requiresPrescription": false
+ },
+ {
+  "id": "amoxicillin",
+  "name": "Amoxicillin 500 mg",
+  "category": "Produk Medis",
+  "price": 15000,
+  "stock": 40,
+  "description": "Antibiotik. Informasi katalog saja; wajib resep dokter dan verifikasi apoteker.",
+  "requiresPrescription": true
+ },
+ {
+  "id": "amlodipine",
+  "name": "Amlodipine 5 mg",
+  "category": "Produk Medis",
+  "price": 14000,
+  "stock": 30,
+  "description": "Obat tekanan darah. Informasi katalog saja; wajib resep dokter dan verifikasi apoteker.",
+  "requiresPrescription": true
+ }
+]

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Medical Store
+Comment=Toko obat dan alat kesehatan
+Exec=medicalstore
+Icon=medicalstore
+Terminal=false
+Categories=Office;

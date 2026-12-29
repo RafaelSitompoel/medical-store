@@ -1,0 +1,102 @@
+name: Build dan uji installer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - name: Build
+        shell: pwsh
+        run: ./installer/windows/build.ps1 *>&1 | Tee-Object build.log
+      - name: Uji install dan uninstall
+        shell: pwsh
+        run: ./installer/windows/test.ps1 *>&1 | Tee-Object test.log
+      - uses: actions/upload-artifact@v4
+        with: { name: pkg-windows, path: out/release/*, if-no-files-found: error }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: log-windows, path: "*.log" }
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: sudo apt-get update && sudo apt-get install -y rpm xvfb libice6 libsm6 libfontconfig1
+      - name: Build
+        run: set -o pipefail; ./installer/linux/build.sh 2>&1 | tee build.log
+      - name: Uji
+        run: set -o pipefail; ./installer/linux/test.sh 2>&1 | tee test.log
+      - uses: actions/upload-artifact@v4
+        with: { name: pkg-linux, path: out/release/*, if-no-files-found: error }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: log-linux, path: "*.log" }
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: osx-arm64, runner: macos-latest }
+          - { rid: osx-x64, runner: macos-15-intel }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - name: Build
+        run: set -o pipefail; ./installer/macos/build.sh ${{ matrix.rid }} 2>&1 | tee build.log
+      - name: Uji
+        run: set -o pipefail; ./installer/macos/test.sh 2>&1 | tee test.log
+      - uses: actions/upload-artifact@v4
+        with: { name: "pkg-${{ matrix.rid }}", path: out/release/*, if-no-files-found: error }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "log-${{ matrix.rid }}", path: "*.log" }
+
+  release:
+    needs: [windows, linux, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "pkg-*", path: in, merge-multiple: true }
+      - run: ./installer/publish.sh "$PWD/in"
+      - uses: actions/upload-artifact@v4
+        with: { name: Release, path: Release }
+      - uses: actions/upload-artifact@v4
+        with: { name: website, path: web/dist }
+
+  # Ringkasan hasil dan log disimpan di branch ci-logs agar mudah diperiksa
+  report:
+    needs: [windows, linux, macos, release]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "log-*", path: logs }
+        continue-on-error: true
+      - env:
+          SUMMARY: "windows=${{ needs.windows.result }} linux=${{ needs.linux.result }} macos=${{ needs.macos.result }} release=${{ needs.release.result }}"
+        run: |
+          mkdir -p logs && echo "$SUMMARY commit=$GITHUB_SHA run=$GITHUB_RUN_ID" > logs/status.txt
+          cp -r logs /tmp/logs
+          git config user.name github-actions && git config user.email actions@github.com
+          git checkout --orphan ci-logs && git rm -rfq . && cp -r /tmp/logs/. . && git add *.txt log-* 2>/dev/null || git add .
+          git commit -qm "Log build $GITHUB_RUN_ID" && git push -f origin ci-logs

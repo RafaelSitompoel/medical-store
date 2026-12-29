@@ -1,0 +1,64 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using Avalonia.Media;
+using Avalonia.Threading;
+using MedicalStore.App.ViewModels;
+using MedicalStore.App.Views;
+using MedicalStore.Core;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace MedicalStore.App;
+
+public partial class App : Application
+{
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            var services = new ServiceCollection()
+                .AddSingleton<AppPaths>()
+                .AddSingleton<StoreRepository>()
+                .AddSingleton(new HttpClient { Timeout = TimeSpan.FromSeconds(20) })
+                .AddSingleton<CatalogSync>()
+                .AddSingleton<MainViewModel>()
+                .BuildServiceProvider();
+            var paths = services.GetRequiredService<AppPaths>();
+            try
+            {
+                paths.EnsureWritable();
+                var vm = services.GetRequiredService<MainViewModel>();
+                var window = new MainWindow { DataContext = vm };
+                desktop.MainWindow = window;
+                Dispatcher.UIThread.UnhandledException += (_, e) =>
+                {
+                    paths.Log("ERROR " + e.Exception);
+                    vm.Message = "Terjadi kesalahan: " + e.Exception.Message;
+                    e.Handled = true;
+                };
+                window.Opened += async (_, _) =>
+                {
+                    var ok = await vm.LoadAsync();
+                    // --ui-check: buka semua halaman lalu keluar (dipakai uji otomatis)
+                    if (desktop.Args?.Contains("--ui-check") == true)
+                    {
+                        for (var i = 0; i < 4; i++) { vm.Page = i; await Task.Delay(700); }
+                        desktop.Shutdown(ok && vm.Products.Count > 0 ? 0 : 1);
+                    }
+                };
+            }
+            catch (StoreException e)
+            {
+                desktop.MainWindow = new Window
+                {
+                    Title = "Medical Store", Width = 520, Height = 280,
+                    Content = new TextBlock { Text = e.Message, Margin = new Thickness(24), TextWrapping = TextWrapping.Wrap },
+                };
+            }
+        }
+        base.OnFrameworkInitializationCompleted();
+    }
+}

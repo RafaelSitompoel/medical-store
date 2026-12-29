@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --color-navy: #0b2a4a;
+  --color-medical: #1266d6;
+  --color-cyan-soft: #e6f8fb;
+  --color-mint: #0e9f6e;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-navy antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply tracking-tight; text-wrap: balance; }
+  button, a, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #22b8cf; outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition duration-300 disabled:opacity-45;
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn-primary { @apply btn bg-medical text-white shadow-lg shadow-medical/25 enabled:hover:-translate-y-0.5 hover:bg-navy; }
+  .btn-ghost { @apply btn border border-slate-200 bg-white/80 text-navy hover:border-medical hover:text-medical; }
+  .card { @apply rounded-3xl border border-slate-100 bg-white shadow-[0_10px_40px_-18px_rgb(11_42_74/0.25)]; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base outline-none transition focus:border-medical focus:ring-4 focus:ring-medical/10; }
+  .eyebrow { @apply text-sm font-bold text-mint; }
+  .h2 { @apply text-3xl font-extrabold sm:text-4xl; }
+  .stage { background: radial-gradient(circle at 50% 40%, #fff, #e6f8fb 70%, #dcecfb); }
+}
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+.hero-bg {
+  background: linear-gradient(120deg, #e8f2ff, #e6f8fb, #e9fbf3, #dfeaff);
+  background-size: 300% 300%;
+  animation: gradient 16s ease infinite;
+}
+@keyframes gradient { 50% { background-position: 100% 50%; } }
+
+.layer { transform: translate3d(calc(var(--mx, 0) * var(--d) * 1px), calc(var(--my, 0) * var(--d) * 1px + var(--sy, 0) * var(--d) * -0.008px), 0); transition: transform .25s ease-out; will-change: transform; }
+.float { animation: float var(--t, 6s) ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-14px) rotate(2deg); } }
+.rise { animation: rise .8s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.page-enter-active, .page-leave-active { transition: opacity .18s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float, .rise, .hero-bg { animation: none; }
+  .marquee-track { animation-duration: 120s; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .layer { transform: none; }
+}

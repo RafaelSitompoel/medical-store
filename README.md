@@ -1,0 +1,20 @@
+# Medical Store
+
+- `web/` — website Vue (lihat `web/README.md`)
+- `desktop/` — aplikasi native C# / .NET 10 / Avalonia / SQLite
+- `installer/` — NSIS (Windows), DEB/RPM/AppImage (Linux), DMG (macOS)
+- `.github/workflows/build.yml` — build + uji di Windows, Linux, macOS
+
+## Mengambil installer
+Tab **Actions** > run terbaru yang hijau > **Artifacts**:
+`Release` (semua installer) dan `website` (situs siap unggah, halaman Download sudah terisi).
+
+## Catatan
+- Harga, stok, dan produk adalah contoh (`web/src/data/seed.js`, disalin ke `desktop/MedicalStore.Core/products.json`).
+- Tanpa sertifikat berbayar, Windows SmartScreen dan macOS Gatekeeper menampilkan peringatan.
+- Linux AppImage: `chmod +x MedicalStore-x64.AppImage && ./MedicalStore-x64.AppImage`
+  (butuh FUSE 2, atau tambahkan `--appimage-extract-and-run`; pustaka: fontconfig, libX11, libICE, libSM).
+- DEB: `sudo apt install ./MedicalStore-x64.deb`, hapus: `sudo apt remove medicalstore`
+- RPM: `sudo dnf install ./MedicalStore-x64.rpm`, hapus: `sudo dnf remove medicalstore`
+- Data: Windows `C:\ProgramData\MedicalStore`, Linux `~/.local/share/MedicalStore`,
+  macOS `~/Library/Application Support/MedicalStore`

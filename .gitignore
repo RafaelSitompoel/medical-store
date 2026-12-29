@@ -1,0 +1,9 @@
+node_modules/
+dist/
+bin/
+obj/
+out/
+Release/
+web/public/downloads/*
+!web/public/downloads/manifest.json
+__pycache__/
