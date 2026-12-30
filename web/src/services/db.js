@@ -6,8 +6,16 @@ let opening
 
 export function openDb() {
   opening ??= new Promise((resolve, reject) => {
-    const req = indexedDB.open(NAME, 1)
-    req.onupgradeneeded = () => {
+    const req = indexedDB.open(NAME, 2)
+    req.onupgradeneeded = ({ oldVersion }) => {
+      if (oldVersion === 1) {
+        // versi 2: isi stok contoh Zinc pada browser yang sudah pernah membuka website
+        const store = req.transaction.objectStore('products')
+        store.get('zinc').onsuccess = ({ target }) => {
+          if (target.result?.stock === 0) store.put({ ...target.result, stock: 25 })
+        }
+        return
+      }
       for (const s of STORES) req.result.createObjectStore(s, { keyPath: 'id' })
       const products = req.transaction.objectStore('products')
       SEED_PRODUCTS.forEach((p) => products.put({ ...p, image: import.meta.env.BASE_URL + p.image.slice(1) }))

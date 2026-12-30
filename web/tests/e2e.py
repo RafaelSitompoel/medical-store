@@ -75,6 +75,10 @@ with sync_playwright() as p:
     card("Vitamin C 500 mg").locator("[data-test=wish]").click(); toast("wishlist")
     go("/account"); check("wishlist tersimpan setelah refresh", cards.count() == 1)
     cards.locator("[data-test=wish]").click(); pg.wait_for_timeout(300); check("hapus wishlist", cards.count() == 0)
+    pg.evaluate("""() => new Promise((ok) => { indexedDB.open('toko-obat').onsuccess = (e) => {
+        const t = e.target.result.transaction('products', 'readwrite'), s = t.objectStore('products')
+        s.get('zinc').onsuccess = (r) => s.put({ ...r.target.result, stock: 0 })
+        t.oncomplete = () => { e.target.result.close(); ok() } } })""")
     go("/shop?q=zinc"); check("stok 0 tidak bisa dibeli", card("Zinc 10 mg").locator("[data-test=add]").is_disabled())
     go("/product/amoxicillin"); check("obat resep tanpa Add to Cart", pg.locator("main .grid").first.locator("[data-test=add]").count() == 0)
     pg.get_by_role("link", name="Tanya apoteker").first.click(); pg.wait_for_url("**/contact**")

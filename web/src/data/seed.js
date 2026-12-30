@@ -18,7 +18,7 @@ export const SEED_PRODUCTS = [
   p('oralit', 'Oralit (3 sachet)', 'Obat Bebas', 5000, 80, false, 'Garam rehidrasi oral untuk mengganti cairan tubuh.'),
   p('vitamin-d3', 'Vitamin D3 1000 IU', 'Vitamin', 79000, 20, false, 'Kapsul vitamin D3, isi 60.'),
   p('probiotik', 'Probiotik Kapsul', 'Suplemen', 135000, 12, false, 'Suplemen probiotik, isi 30 kapsul.'),
-  p('zinc', 'Zinc 10 mg', 'Suplemen', 32000, 0, false, 'Tablet zinc, isi 30.'),
+  p('zinc', 'Zinc 10 mg', 'Suplemen', 32000, 25, false, 'Tablet zinc, isi 30.'),
   p('oximeter', 'Pulse Oximeter', 'Alat Kesehatan', 145000, 10, false, 'Pengukur saturasi oksigen dan denyut nadi di ujung jari.'),
   p('stetoskop', 'Stetoskop Klasik', 'Alat Kesehatan', 189000, 6, false, 'Stetoskop satu sisi untuk pemeriksaan dasar.'),
   p('lotion', 'Body Lotion Pelembap 250 ml', 'Perawatan Tubuh', 39000, 24, false, 'Pelembap untuk membantu menjaga kelembapan kulit.'),
