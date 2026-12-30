@@ -17,7 +17,10 @@ public partial class Input(string label, string value = "", string[]? options = 
 }
 public record Button(string Label, IAsyncRelayCommand Run);
 public record Row(string Title, string Detail, IReadOnlyList<Button> Buttons);
-public record Bar(string Label, double Value, double Max, string Text);
+public record Bar(string Label, double Value, double Max, string Text)
+{
+    public bool HasBar => Text.Length > 0; // judul grafik tidak punya batang
+}
 public record Card(string Label, string Value);
 public record Menu(string Name, Permission Permission, string Title);
 

@@ -53,8 +53,8 @@
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <Grid ColumnDefinitions="240,*,120" Margin="0,2">
-                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
-                <ProgressBar Grid.Column="1" Value="{Binding Value}" Maximum="{Binding Max}" MinHeight="12" Foreground="#1266D6" />
+                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" Grid.ColumnSpan="1" />
+                <ProgressBar Grid.Column="1" IsVisible="{Binding HasBar}" Value="{Binding Value}" Maximum="{Binding Max}" MinHeight="12" Foreground="#1266D6" />
                 <TextBlock Grid.Column="2" Text="{Binding Text}" HorizontalAlignment="Right" />
               </Grid>
             </DataTemplate>

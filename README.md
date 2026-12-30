@@ -5,6 +5,12 @@
 - `installer/` — NSIS (Windows), DEB/RPM/AppImage (Linux), DMG (macOS)
 - `.github/workflows/build.yml` — build + uji di Windows, Linux, macOS
 
+## Admin Panel
+
+Buka lewat tombol **Admin** di aplikasi desktop. Saat pertama dibuka, buat akun Super Admin (tidak ada kata sandi bawaan; simpan baik-baik).
+Obat diisi lewat **Products > Impor CSV** (unduh template dulu), stok lewat **Stock & Restock**.
+Data berada di satu komputer; lakukan **Settings > Backup database** secara rutin.
+
 ## Mengambil installer
 Halaman **Releases** untuk tiap installer. Alternatif: tab **Actions** > run terbaru yang hijau > **Artifacts**:
 `Release` (semua installer) dan `website` (situs siap unggah, halaman Download sudah terisi).
