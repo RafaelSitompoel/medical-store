@@ -27,6 +27,7 @@ public sealed class AdminTests : IDisposable
         await session.LoginAsync("gudang", "rahasia-456");
         Assert.Equal("gudang", session.Require(Permission.Stock));
         Assert.Throws<StoreException>(() => session.Require(Permission.Payments));
+        Assert.False(AdminService.Allows("Administrator", Permission.Prescription));
         for (var i = 0; i < 5; i++) await Assert.ThrowsAsync<StoreException>(() => repo.LoginAsync("boss", "salah-salah"));
         await Assert.ThrowsAsync<StoreException>(() => repo.LoginAsync("boss", "rahasia-123"));
         Assert.DoesNotContain("rahasia", string.Join(' ', (await repo.QueryAsync("SELECT * FROM users")).SelectMany(x => x)));

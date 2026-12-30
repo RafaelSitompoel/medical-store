@@ -65,11 +65,19 @@ public partial class App : Application
                     // --ui-check: buka semua halaman lalu keluar (dipakai uji otomatis)
                     if (desktop.Args?.Contains("--ui-check") == true)
                     {
-                        for (var i = 0; i < 4; i++) { vm.Page = i; await Task.Delay(500); }
+                        var shots = Directory.CreateDirectory(Path.Combine(paths.Root, "shots")).FullName;
+                        void Snapshot(Window w, string name)
+                        {
+                            using var bitmap = new Avalonia.Media.Imaging.RenderTargetBitmap(
+                                new PixelSize((int)w.Bounds.Width, (int)w.Bounds.Height));
+                            bitmap.Render(w);
+                            bitmap.Save(Path.Combine(shots, name.Replace(" ", "-").Replace("&", "dan") + ".png"));
+                        }
+                        for (var i = 0; i < 4; i++) { vm.Page = i; await Task.Delay(500); Snapshot(window, "toko-" + i); }
                         if (Environment.GetEnvironmentVariable("CI") == "true")
                         {
                             vm.OpenAdmin();
-                            ok &= await services.GetRequiredService<AdminViewModel>().UiCheckAsync();
+                            ok &= await services.GetRequiredService<AdminViewModel>().UiCheckAsync(name => Snapshot(admin!, name));
                         }
                         desktop.Shutdown(ok && vm.Products.Count > 0 ? 0 : 1);
                     }

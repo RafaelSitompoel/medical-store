@@ -46,7 +46,7 @@ jobs:
         with: { name: pkg-linux, path: out/release/*, if-no-files-found: error }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: log-linux, path: "*.log" }
+        with: { name: log-linux, path: "*.log\nshots/*.png" }
 
   macos:
     strategy:
@@ -105,6 +105,7 @@ jobs:
             PRE=$([ -f PRERELEASE ] && echo --prerelease || true)
             gh release create "$TAG" "${FILES[@]}" $PRE --target "$GITHUB_SHA" --title "Medical Store $VERSION" --notes-file RELEASE_NOTES.md
           fi
+          gh release edit "$TAG" --prerelease=$([ -f PRERELEASE ] && echo true || echo false)
 
   # Ringkasan hasil dan log disimpan di branch ci-logs agar mudah diperiksa
   report:

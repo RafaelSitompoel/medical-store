@@ -11,7 +11,7 @@ public class AdminService(StoreRepository repository)
     public static bool Allows(string role, Permission p) => role switch
     {
         "Super Admin" => true,
-        "Administrator" => p != Permission.Accounts,
+        "Administrator" => p is not (Permission.Accounts or Permission.Prescription), // resep hanya apoteker
         "Pharmacist" => p is Permission.Dashboard or Permission.Products or Permission.Orders or Permission.Prescription,
         "Inventory Staff" => p is Permission.Dashboard or Permission.Products or Permission.Stock,
         _ => false,

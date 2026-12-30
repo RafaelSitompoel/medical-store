@@ -262,6 +262,14 @@ public partial class StoreRepository
         return ok ? new User(username, row![2], true) : throw new StoreException("Nama pengguna atau kata sandi salah.");
     }
 
+    public Task SetPasswordAsync(string username, string password, string actor) => Write((c, t) =>
+    {
+        if (password.Length < 8) throw new StoreException("Kata sandi minimal 8 karakter.");
+        var salt = RandomNumberGenerator.GetBytes(16);
+        Exec(c, t, "UPDATE users SET salt=$p1, hash=$p2, failed=0, locked='' WHERE username=$p0", username, Convert.ToBase64String(salt), Hash(password, salt));
+        Audit(c, t, actor, "ganti kata sandi", username);
+    });
+
     public Task SetUserActiveAsync(string username, bool active, string actor) => Write((c, t) =>
     {
         if (username == actor) throw new StoreException("Tidak bisa menonaktifkan akun sendiri.");

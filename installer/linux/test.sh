@@ -9,6 +9,7 @@ chmod +x "$OUT/MedicalStore-x64.AppImage"
 "$OUT/MedicalStore-x64.AppImage" --appimage-extract-and-run --smoke
 xvfb-run -a timeout 120 "$OUT/MedicalStore-x64.AppImage" --appimage-extract-and-run --ui-check
 test -f "$DB"
+cp -r "$XDG_DATA_HOME/MedicalStore/shots" "$ROOT/shots"
 
 sudo apt-get install -y "$OUT/MedicalStore-x64.deb"
 test -f /usr/share/icons/hicolor/512x512/apps/medicalstore.png

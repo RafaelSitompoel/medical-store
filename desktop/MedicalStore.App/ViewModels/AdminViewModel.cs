@@ -455,7 +455,7 @@ public partial class AdminViewModel(StoreRepository repo, AdminService session, 
             {
                 await repo.SetUserActiveAsync(u[0], !active, session.Require(Permission.Accounts));
                 await Reload();
-            })]));
+            }), Btn("Ganti sandi (isi kolom sandi di atas)", () => repo.SetPasswordAsync(u[0], password.Value, session.Require(Permission.Accounts)), "Kata sandi diganti.")]));
         }
     }
 
@@ -490,10 +490,13 @@ public partial class AdminViewModel(StoreRepository repo, AdminService session, 
     }
 
     /// <summary>Uji otomatis CI: buka semua halaman admin. Hanya bila belum ada akun sama sekali.</summary>
-    public async Task<bool> UiCheckAsync()
+    public async Task<bool> UiCheckAsync(Action<string> snapshot)
     {
         if (await repo.HasUsersAsync()) return true;
         var password = Guid.NewGuid().ToString("N");
+        await ShowLogin();
+        await Task.Delay(400);
+        snapshot("login");
         await repo.CreateUserAsync("ci-uji", password, "Super Admin", "ci");
         await session.LoginAsync("ci-uji", password);
         await Enter();
@@ -501,8 +504,11 @@ public partial class AdminViewModel(StoreRepository repo, AdminService session, 
         {
             Selected = menu;
             await Task.Delay(400);
+            snapshot(menu.Name);
             if (Message.StartsWith("Gagal")) return false;
         }
-        return Menus.Count == Pages.Length;
+        var all = Menus.Count == Pages.Length;
+        await repo.QueryAsync("DELETE FROM users WHERE username='ci-uji'");
+        return all;
     }
 }
