@@ -3,6 +3,7 @@ $ErrorActionPreference = 'Stop'
 $env:CI = 'true'
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 $setup = "$root\out\release\MedicalStore-Setup-x64.exe"
+$version = (Get-Content "$root\VERSION").Trim()
 $dir = "$env:ProgramFiles\MedicalStore"
 $exe = "$dir\MedicalStore.exe"
 $data = "$env:ProgramData\MedicalStore"
@@ -31,7 +32,7 @@ Check (Test-Path $exe) 'terpasang di Program Files'
 Check (Test-Path "$dir\Uninstall MedicalStore.exe") 'uninstaller ada'
 Check (Test-Path $desktop) 'shortcut Desktop'
 Check (Test-Path $menu) 'shortcut Start Menu'
-Check ((Get-ItemProperty $key).DisplayVersion -eq '1.0.0') 'terdaftar di Installed Apps'
+Check ((Get-ItemProperty $key).DisplayVersion -eq $version) 'terdaftar di Installed Apps'
 Add-Type -AssemblyName System.Drawing
 Check ($null -ne [System.Drawing.Icon]::ExtractAssociatedIcon($exe)) 'EXE memiliki ikon'
 Check ((icacls $data) -match 'BUILTIN\\Users:.*\(M\)') 'pengguna biasa bisa menulis data'
@@ -44,11 +45,18 @@ Check ((Orders) -eq 2) 'data bertahan setelah aplikasi dibuka ulang'
 Run $setup '/S'
 Run $exe '--smoke'
 Check ((Orders) -eq 3) 'update mempertahankan data'
+# jalur pembaruan otomatis: pasang diam-diam lalu aplikasi dibuka kembali
+Run $setup '/S /RELAUNCH'
+for ($i = 0; $i -lt 30 -and -not (Get-Process MedicalStore -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+Check ($null -ne (Get-Process MedicalStore -ErrorAction SilentlyContinue)) 'aplikasi dibuka kembali setelah update'
+Get-Process MedicalStore | Stop-Process -Force; Start-Sleep 2
+Run $exe '--smoke'
+Check ((Orders) -eq 4) 'database aman setelah update'
 Uninstall '/S'
 Check (Test-Path "$data\medicalstore.db") 'Uninstall Application mempertahankan data'
 Run $setup '/S'
 Run $exe '--smoke'
-Check ((Orders) -eq 4) 'install ulang membaca data lama'
+Check ((Orders) -eq 5) 'install ulang membaca data lama'
 Uninstall '/S /ALL'
 Check (-not (Test-Path $data)) 'Uninstall Everything menghapus data'
 Run $setup '/S'

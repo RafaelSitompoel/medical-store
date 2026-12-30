@@ -6,6 +6,8 @@ public class AppPaths
     public string Root { get; }
     public string Database => Path.Combine(Root, "medicalstore.db");
     public string Cache => Path.Combine(Root, "cache");
+    public string Backups => Path.Combine(Root, "backups");
+    public string ApiToken => Path.Combine(Root, "api-token.txt");
     public string LogFile => Path.Combine(Root, "logs", "app.log");
 
     public AppPaths(string? root = null) =>

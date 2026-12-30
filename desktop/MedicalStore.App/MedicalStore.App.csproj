@@ -8,7 +8,6 @@
     <RootNamespace>MedicalStore.App</RootNamespace>
     <Product>MedicalStore</Product>
     <Company>SehatKita</Company>
-    <Version>1.0.0</Version>
     <ApplicationIcon>../../branding/application.ico</ApplicationIcon>
     <InvariantGlobalization>true</InvariantGlobalization>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
@@ -21,6 +20,7 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.*" />
     <ProjectReference Include="../MedicalStore.Core/MedicalStore.Core.csproj" />
+    <ProjectReference Include="../MedicalStore.LocalApi/MedicalStore.LocalApi.csproj" />
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="../../web/public/images/*.webp" Link="Assets/%(Filename).webp" />

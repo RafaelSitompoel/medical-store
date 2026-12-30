@@ -18,3 +18,13 @@ Halaman **Releases** untuk tiap installer. Alternatif: tab **Actions** > run ter
 - RPM: `sudo dnf install ./MedicalStore-x64.rpm`, hapus: `sudo dnf remove medicalstore`
 - Data: Windows `C:\ProgramData\MedicalStore`, Linux `~/.local/share/MedicalStore`,
   macOS `~/Library/Application Support/MedicalStore`
+
+## Versi dan pembaruan
+Naikkan angka di `VERSION` dan isi `RELEASE_NOTES.md`, lalu push. Release baru beserta `update.json`
+terbit setelah semua build dan uji lulus. Versi 1.0.0 belum punya pembaruan otomatis (pasang 1.1.0 manual sekali).
+
+## Local API
+`http://127.0.0.1:5180`, header `X-Api-Key` dari `api-token.txt` di folder data. Hanya loopback.
+
+## Belum ada
+Transaksi online, pembayaran, dan stok server: butuh server online dan akun penyedia pembayaran.

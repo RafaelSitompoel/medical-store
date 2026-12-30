@@ -99,6 +99,14 @@ Section "Install"
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
   IntFmt $0 "0x%08X" $0
   WriteRegDWORD HKLM "${UNKEY}" "EstimatedSize" "$0"
+
+  ; dipakai pembaruan otomatis
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/RELAUNCH" $1
+  ${IfNot} ${Errors}
+    Call LaunchApp
+  ${EndIf}
 SectionEnd
 
 ; /S mempertahankan data; /S /ALL menghapus semuanya

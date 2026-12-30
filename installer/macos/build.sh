@@ -2,8 +2,9 @@
 # Pakai: build.sh osx-arm64|osx-x64   (dijalankan di macOS)
 # Penandatanganan publik (opsional): set MAC_SIGN_IDENTITY, APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD
 set -euo pipefail
-RID=$1; VERSION=1.0.0
+RID=$1
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+VERSION=$(tr -d '[:space:]' < "$ROOT/VERSION")
 OUT=$ROOT/out/release; PUB=$ROOT/out/$RID
 case $RID in
   osx-arm64) DMG=$OUT/MedicalStore-AppleSilicon-arm64.dmg ;;

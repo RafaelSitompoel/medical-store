@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$version = '1.0.0'
+$version = (Get-Content "$PSScriptRoot\..\..\VERSION").Trim()
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 $publish = "$root\out\win-x64"
 dotnet publish "$root\desktop\MedicalStore.App" -c Release -r win-x64 --self-contained true -o $publish

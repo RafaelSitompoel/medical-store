@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Butuh: dotnet 10, dpkg-deb, rpmbuild, curl
 set -euo pipefail
-VERSION=1.0.0
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+VERSION=$(tr -d '[:space:]' < "$ROOT/VERSION")
 OUT=$ROOT/out/release
 PUB=$ROOT/out/linux-x64
 rm -rf "$ROOT/out/pkg"; mkdir -p "$OUT" "$ROOT/out/pkg"

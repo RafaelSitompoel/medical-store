@@ -14,6 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: 10.0.x }
+      - name: Uji unit
+        run: dotnet test desktop/MedicalStore.Tests -c Release
       - name: Build
         shell: pwsh
         run: ./installer/windows/build.ps1 *>&1 | Tee-Object build.log
@@ -34,6 +36,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: 10.0.x }
       - run: sudo apt-get update && sudo apt-get install -y rpm xvfb libice6 libsm6 libfontconfig1
+      - name: Uji unit
+        run: dotnet test desktop/MedicalStore.Tests -c Release
       - name: Build
         run: set -o pipefail; ./installer/linux/build.sh 2>&1 | tee build.log
       - name: Uji
@@ -57,6 +61,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: 10.0.x }
+      - name: Uji unit
+        run: dotnet test desktop/MedicalStore.Tests -c Release
       - name: Build
         run: set -o pipefail; ./installer/macos/build.sh ${{ matrix.rid }} 2>&1 | tee build.log
       - name: Uji
@@ -86,11 +92,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           FILES=(Release/Windows/* Release/Linux/* Release/macOS/* Release/SHA256SUMS.txt)
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 "${FILES[@]}" --clobber
+          VERSION=$(tr -d '[:space:]' < VERSION); TAG="v$VERSION"
+          SETUP=Release/Windows/MedicalStore-Setup-x64.exe
+          jq -n --arg v "$VERSION" --arg d "$(date -u +%F)" \
+            --arg u "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/MedicalStore-Setup-x64.exe" \
+            --argjson s "$(stat -c %s $SETUP)" --arg h "$(sha256sum $SETUP | cut -d' ' -f1)" --rawfile n RELEASE_NOTES.md \
+            '{version:$v, releaseDate:$d, downloadUrl:$u, fileSize:$s, sha256:$h, releaseNotes:$n}' > update.json
+          FILES+=(update.json)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create v1.0.0 "${FILES[@]}" --target "$GITHUB_SHA" --title "Medical Store 1.0.0" \
-              --notes "Windows: MedicalStore-Setup-x64.exe. Linux: AppImage, DEB, RPM. macOS: DMG Intel dan Apple Silicon."
+            gh release create "$TAG" "${FILES[@]}" --target "$GITHUB_SHA" --title "Medical Store $VERSION" --notes-file RELEASE_NOTES.md
           fi
 
   # Ringkasan hasil dan log disimpan di branch ci-logs agar mudah diperiksa

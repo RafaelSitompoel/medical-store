@@ -7,6 +7,7 @@ using Avalonia.Threading;
 using MedicalStore.App.ViewModels;
 using MedicalStore.App.Views;
 using MedicalStore.Core;
+using MedicalStore.LocalApi;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MedicalStore.App;
@@ -24,6 +25,9 @@ public partial class App : Application
                 .AddSingleton<StoreRepository>()
                 .AddSingleton(new HttpClient { Timeout = TimeSpan.FromSeconds(20) })
                 .AddSingleton<CatalogSync>()
+                .AddSingleton<Updater>()
+                .AddSingleton<Connectivity>()
+                .AddSingleton<LocalApiHost>()
                 .AddSingleton<MainViewModel>()
                 .BuildServiceProvider();
             var paths = services.GetRequiredService<AppPaths>();
@@ -33,6 +37,7 @@ public partial class App : Application
                 var vm = services.GetRequiredService<MainViewModel>();
                 var window = new MainWindow { DataContext = vm };
                 desktop.MainWindow = window;
+                vm.Shutdown = () => desktop.Shutdown();
                 Dispatcher.UIThread.UnhandledException += (_, e) =>
                 {
                     paths.Log("ERROR " + e.Exception);
@@ -42,10 +47,11 @@ public partial class App : Application
                 window.Opened += async (_, _) =>
                 {
                     var ok = await vm.LoadAsync();
+                    if (ok) ok = await vm.StartServicesAsync();
                     // --ui-check: buka semua halaman lalu keluar (dipakai uji otomatis)
                     if (desktop.Args?.Contains("--ui-check") == true)
                     {
-                        for (var i = 0; i < 4; i++) { vm.Page = i; await Task.Delay(700); }
+                        for (var i = 0; i < 5; i++) { vm.Page = i; await Task.Delay(700); }
                         desktop.Shutdown(ok && vm.Products.Count > 0 ? 0 : 1);
                     }
                 };
