@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MedicalStore.App.Views.AdminWindow"
+        Title="Medical Store — Admin" Width="1180" Height="760" MinWidth="820" MinHeight="520"
+        Icon="avares://MedicalStore/Assets/application.png" Background="#F4F9FD">
+  <DockPanel>
+    <Border DockPanel.Dock="Left" Background="#0B2A4A" Width="210" IsVisible="{Binding LoggedIn}">
+      <DockPanel Margin="8">
+        <Button DockPanel.Dock="Bottom" Content="Logout" Command="{Binding LogoutCommand}" HorizontalAlignment="Stretch" Background="White" />
+        <ListBox ItemsSource="{Binding Menus}" SelectedItem="{Binding Selected}" Background="White">
+          <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Title}" /></DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="#E6F8FB" Padding="16,8">
+      <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+    </Border>
+    <ScrollViewer>
+      <StackPanel Margin="18" Spacing="12">
+        <TextBlock Classes="h1" Text="{Binding Title}" />
+        <ItemsControl ItemsSource="{Binding Cards}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="card" Width="210" Margin="0,0,10,10">
+                <StackPanel>
+                  <TextBlock Text="{Binding Label}" FontSize="12" Foreground="#64748B" />
+                  <TextBlock Text="{Binding Value}" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Inputs}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Width="290" Margin="0,0,10,8" Spacing="3">
+                <TextBlock Text="{Binding Label}" FontSize="12" />
+                <TextBox Text="{Binding Value}" PasswordChar="{Binding PasswordChar}" IsVisible="{Binding IsText}" />
+                <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Value}" HorizontalAlignment="Stretch" IsVisible="{Binding IsChoice}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Buttons}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate><Button Classes="primary" Content="{Binding Label}" Command="{Binding Run}" Margin="0,0,8,8" /></DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Bars}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="240,*,120" Margin="0,2">
+                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                <ProgressBar Grid.Column="1" Value="{Binding Value}" Maximum="{Binding Max}" MinHeight="12" Foreground="#1266D6" />
+                <TextBlock Grid.Column="2" Text="{Binding Text}" HorizontalAlignment="Right" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Rows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="card" Margin="0,0,0,6">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{Binding Title}" FontWeight="Bold" TextWrapping="Wrap" />
+                  <SelectableTextBlock Text="{Binding Detail}" TextWrapping="Wrap" />
+                  <ItemsControl ItemsSource="{Binding Buttons}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate><Button Content="{Binding Label}" Command="{Binding Run}" Margin="0,0,6,4" /></DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

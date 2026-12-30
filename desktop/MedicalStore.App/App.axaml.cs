@@ -28,6 +28,9 @@ public partial class App : Application
                 .AddSingleton<Updater>()
                 .AddSingleton<Connectivity>()
                 .AddSingleton<LocalApiHost>()
+                .AddSingleton<AdminService>()
+                .AddSingleton<SyncService>()
+                .AddSingleton<AdminViewModel>()
                 .AddSingleton<MainViewModel>()
                 .BuildServiceProvider();
             var paths = services.GetRequiredService<AppPaths>();
@@ -38,6 +41,17 @@ public partial class App : Application
                 var window = new MainWindow { DataContext = vm };
                 desktop.MainWindow = window;
                 vm.Shutdown = () => desktop.Shutdown();
+                AdminWindow? admin = null;
+                vm.OpenAdmin = () =>
+                {
+                    if (admin is null)
+                    {
+                        admin = new AdminWindow { DataContext = services.GetRequiredService<AdminViewModel>() };
+                        admin.Closed += async (_, _) => { admin = null; await vm.LoadAsync(); };
+                    }
+                    admin.Show();
+                    admin.Activate();
+                };
                 Dispatcher.UIThread.UnhandledException += (_, e) =>
                 {
                     paths.Log("ERROR " + e.Exception);
@@ -51,7 +65,12 @@ public partial class App : Application
                     // --ui-check: buka semua halaman lalu keluar (dipakai uji otomatis)
                     if (desktop.Args?.Contains("--ui-check") == true)
                     {
-                        for (var i = 0; i < 5; i++) { vm.Page = i; await Task.Delay(700); }
+                        for (var i = 0; i < 4; i++) { vm.Page = i; await Task.Delay(500); }
+                        if (Environment.GetEnvironmentVariable("CI") == "true")
+                        {
+                            vm.OpenAdmin();
+                            ok &= await services.GetRequiredService<AdminViewModel>().UiCheckAsync();
+                        }
                         desktop.Shutdown(ok && vm.Products.Count > 0 ? 0 : 1);
                     }
                 };

@@ -86,7 +86,8 @@ public sealed class StoreTests : IDisposable
             cmd.ExecuteNonQuery();
         }
         var repo = await Repo();
-        Assert.Equal("ORD-LAMA", Assert.Single(await repo.OrdersAsync()).Id);
+        var old = Assert.Single(await repo.OrdersAsync());
+        Assert.Equal(("ORD-LAMA", "Pending"), (old.Id, old.Status));
         Assert.Equal(3, Assert.Single(await repo.ProductsAsync()).Stock);
         Assert.Single(Directory.GetFiles(_paths.Backups, "sebelum-migrasi-*"));
     }

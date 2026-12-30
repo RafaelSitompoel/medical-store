@@ -1,1 +1,1 @@
-Pembaruan otomatis, Local API lokal, status koneksi, penanganan stok habis (wishlist, notifikasi, pre-order opsional), detail riwayat pesanan, backup otomatis.
+Admin Panel (login dan peran), stok dan restock, pesanan, pembayaran manual, resep, impor CSV, sinkronisasi katalog, notifikasi, laporan CSV/PDF.

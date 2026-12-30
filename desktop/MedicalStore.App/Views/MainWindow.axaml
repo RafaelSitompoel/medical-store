@@ -9,6 +9,7 @@
         <Image Source="avares://MedicalStore/Assets/application.png" Width="36" Height="36" />
         <TextBlock Text="Medical Store" FontSize="20" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
         <TextBlock Text="Siantar, Sumatera Utara" Foreground="#9BD8E8" VerticalAlignment="Center" />
+        <Button Content="Admin" Command="{Binding AdminCommand}" Background="White" Foreground="#0B2A4A" Margin="12,0,0,0" />
       </StackPanel>
     </Border>
     <Border DockPanel.Dock="Bottom" Background="#E6F8FB" Padding="20,8">
@@ -47,6 +48,7 @@
                               IsEnabled="{Binding CanBuy}" CommandParameter="{Binding}"
                               Command="{Binding #Root.DataContext.AddCommand}" />
                       <Button Content="{Binding WishText}" HorizontalAlignment="Stretch" CommandParameter="{Binding}" Command="{Binding #Root.DataContext.WishCommand}" />
+                      <Button Content="Minta verifikasi apoteker" HorizontalAlignment="Stretch" IsVisible="{Binding Prescription}" CommandParameter="{Binding}" Command="{Binding #Root.DataContext.AskPharmacistCommand}" />
                       <StackPanel Spacing="5" IsVisible="{Binding OutOfStock}">
                         <Button Content="{Binding AlertText}" HorizontalAlignment="Stretch" CommandParameter="{Binding}" Command="{Binding #Root.DataContext.NotifyCommand}" />
                         <Button Content="Contact Store" HorizontalAlignment="Stretch" Command="{Binding #Root.DataContext.ContactCommand}" />
@@ -119,29 +121,6 @@
         </ScrollViewer>
       </TabItem>
 
-      <TabItem Header="Pengaturan">
-        <ScrollViewer Margin="0,8">
-          <StackPanel Spacing="10" MaxWidth="640" HorizontalAlignment="Left">
-            <TextBlock Classes="h1" Text="Info toko" />
-            <TextBox Text="{Binding StoreAddress}" Watermark="Alamat toko" Width="600" />
-            <TextBox Text="{Binding StorePhone}" Watermark="Nomor telepon toko" Width="600" />
-            <CheckBox Content="Aktifkan pre-order untuk produk yang stoknya habis" IsChecked="{Binding PreorderEnabled}" />
-            <TextBlock Classes="h1" Text="Sinkronisasi katalog" />
-            <TextBlock Text="Aktif hanya bila toko memiliki REST API sendiri. Tanpa alamat, aplikasi bekerja sepenuhnya offline." TextWrapping="Wrap" />
-            <TextBox Text="{Binding CatalogUrl}" Watermark="https://…" Width="600" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <Button Classes="primary" Content="Simpan" Command="{Binding SaveSettingsCommand}" />
-              <Button Content="Sinkronkan sekarang" Command="{Binding SyncCommand}" />
-            </StackPanel>
-            <TextBlock Classes="h1" Text="Data" />
-            <SelectableTextBlock Text="{Binding DataFolder}" TextWrapping="Wrap" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <Button Content="Backup database" Click="OnBackup" />
-              <Button Content="Restore database" Click="OnRestore" />
-            </StackPanel>
-          </StackPanel>
-        </ScrollViewer>
-      </TabItem>
       <TabItem Header="Pembaruan">
         <ScrollViewer Margin="0,8">
           <StackPanel Spacing="10" MaxWidth="640" HorizontalAlignment="Left">

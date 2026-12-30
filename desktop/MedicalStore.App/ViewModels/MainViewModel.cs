@@ -15,14 +15,15 @@ public class ProductItem(Product product, bool wished, bool alerted, bool preord
     public string Category => Product.Category;
     public string Price => Format.Rupiah(Product.Price);
     public string Stock => Product.RequiresPrescription ? "Wajib resep dokter"
-        : Product.Stock == 0 ? "OUT OF STOCK" : $"{Product.StockStatus} • {Product.Stock} tersedia • {Product.Reserved} dipesan";
+        : Product.Expired ? "Tidak dijual (kedaluwarsa)" : Product.Stock == 0 ? "OUT OF STOCK" : $"{Product.StockStatus} • {Product.Stock} tersedia • {Product.Reserved} dipesan";
     public bool OutOfStock => !Product.RequiresPrescription && Product.Stock == 0;
     public bool CanPreorder => OutOfStock && preorderEnabled;
     public string WishText => wished ? "♥ Hapus wishlist" : "♡ Wishlist";
     public string AlertText => alerted ? "Batalkan notifikasi" : "Notify Me When Available";
     public bool Alerted => alerted;
     public string Description => Product.Description;
-    public bool CanBuy => !Product.RequiresPrescription && Product.Stock > 0;
+    public bool CanBuy => !Product.RequiresPrescription && !Product.Expired && Product.Stock > 0;
+    public bool Prescription => Product.RequiresPrescription;
     public Bitmap? Image { get; } = Load(product.Id);
 
     private static readonly Dictionary<string, Bitmap?> Cache = [];
@@ -50,12 +51,19 @@ public record OrderItem(Order Order)
         $"Penerima: {Order.Customer.Name} ({Order.Customer.Phone})\n" +
         (Order.Customer.Address.Length > 0 ? $"Pengiriman: {Order.Customer.Address}" : "Pengiriman: ambil di toko");
     public string Total => Format.Rupiah(Order.Total);
-    public bool CanCancel => Order.Status != "Dibatalkan";
+    public bool CanCancel => Order.Status is "Pending" or "Awaiting Payment";
 }
 
-public partial class MainViewModel(StoreRepository repository, CatalogSync sync, AppPaths paths,
-    Updater updater, Connectivity connectivity, LocalApiHost localApi) : ObservableObject
+public partial class MainViewModel(StoreRepository repository, AppPaths paths,
+    Updater updater, Connectivity connectivity, LocalApiHost localApi, SyncService syncService) : ObservableObject
 {
+    public Action OpenAdmin { get; set; } = () => { };
+    [RelayCommand] private void Admin() => OpenAdmin();
+
+    [RelayCommand]
+    private Task AskPharmacist(ProductItem item) => Guard(() => repository.RequestPrescriptionAsync(item.Product.Id),
+        "Apoteker diberi tahu. Tunjukkan resep asli kepada apoteker.");
+
     public Action? Shutdown { get; set; }
     public ObservableCollection<string> Preorders { get; } = [];
     public ObservableCollection<string> UpdateHistory { get; } = [];
@@ -65,7 +73,7 @@ public partial class MainViewModel(StoreRepository repository, CatalogSync sync,
     [ObservableProperty] private bool _preorderEnabled;
     [ObservableProperty] private string _localStatus = "Local API: memeriksa…";
     [ObservableProperty] private string _internetStatus = "Internet: memeriksa…";
-    [ObservableProperty] private string _serverStatus = "Server transaksi: belum dikonfigurasi";
+    [ObservableProperty] private string _serverStatus = "Server katalog: belum dikonfigurasi";
     [ObservableProperty] private string _lastSync = "Sinkronisasi terakhir: belum pernah";
     [ObservableProperty] private string _latestVersion = "-";
     [ObservableProperty] private string _updateNotes = "";
@@ -89,8 +97,11 @@ public partial class MainViewModel(StoreRepository repository, CatalogSync sync,
             foreach (var line in history.Split('\n')) UpdateHistory.Add(line);
         });
         _ = MonitorAsync();
+        _ = syncService.RunAsync();
         return apiOk;
     }
+
+    private bool _wasOnline = true;
 
     private async Task MonitorAsync()
     {
@@ -103,6 +114,12 @@ public partial class MainViewModel(StoreRepository repository, CatalogSync sync,
             InternetStatus = internet ? "Internet: Online" : "Internet: Offline";
             if (first && internet) await CheckUpdate(silent: true);
             if (internet) first = false;
+            if (internet && !_wasOnline) syncService.Trigger();
+            _wasOnline = internet;
+            var url = await repository.GetSettingAsync("catalogUrl");
+            ServerStatus = url.Length == 0 ? "Server katalog: belum dikonfigurasi" : "Server katalog: " + syncService.Status;
+            var last = await repository.GetSettingAsync("lastSync");
+            if (last.Length > 0) LastSync = "Sinkronisasi terakhir: " + last;
             await Task.Delay(TimeSpan.FromSeconds(20));
         }
     }
@@ -163,7 +180,6 @@ public partial class MainViewModel(StoreRepository repository, CatalogSync sync,
     public ObservableCollection<OrderItem> Orders { get; } = [];
     public ObservableCollection<string> Categories { get; } = [];
     public string[] Sorts { get; } = ["Rekomendasi", "Harga terendah", "Harga tertinggi"];
-    public string DataFolder => paths.Root;
 
     [ObservableProperty] private int _page;
     [ObservableProperty] private string _message = "";
@@ -177,7 +193,6 @@ public partial class MainViewModel(StoreRepository repository, CatalogSync sync,
     [ObservableProperty] private string _address = "";
     [ObservableProperty] private string _storeAddress = "";
     [ObservableProperty] private string _storePhone = "";
-    [ObservableProperty] private string _catalogUrl = "";
 
     partial void OnSearchChanged(string value) => Filter();
     partial void OnCategoryChanged(string? value) => Filter();
@@ -209,7 +224,6 @@ public partial class MainViewModel(StoreRepository repository, CatalogSync sync,
         StoreAddress = await repository.GetSettingAsync("storeAddress");
         StorePhone = await repository.GetSettingAsync("storePhone");
         PreorderEnabled = await repository.GetSettingAsync("preorder") == "1";
-        CatalogUrl = await repository.GetSettingAsync("catalogUrl");
         var last = await repository.GetSettingAsync("lastSync");
         if (last.Length > 0) LastSync = "Sinkronisasi terakhir: " + last;
         Filter();
@@ -286,30 +300,4 @@ public partial class MainViewModel(StoreRepository repository, CatalogSync sync,
         await repository.CancelOrderAsync(item.Order.Id);
         await Refresh();
     }, "Pesanan dibatalkan, stok dikembalikan");
-
-    [RelayCommand]
-    private Task SaveSettings() => Guard(async () =>
-    {
-        await repository.SetSettingAsync("storeAddress", StoreAddress);
-        await repository.SetSettingAsync("storePhone", StorePhone);
-        await repository.SetSettingAsync("catalogUrl", CatalogUrl.Trim());
-        await repository.SetSettingAsync("preorder", PreorderEnabled ? "1" : "0");
-        Filter();
-    }, "Pengaturan disimpan");
-
-    [RelayCommand]
-    private async Task Sync()
-    {
-        var count = 0;
-        if (await Guard(async () => { count = await sync.SyncAsync(CatalogUrl.Trim()); await Refresh(); }))
-        {
-            var now = DateTime.Now.ToString("dd-MM-yyyy HH:mm");
-            await repository.SetSettingAsync("lastSync", now);
-            LastSync = "Sinkronisasi terakhir: " + now;
-            Message = $"{count} produk diperbarui dari server";
-        }
-    }
-
-    public Task BackupAsync(string file) => Guard(() => repository.BackupAsync(file), "Backup tersimpan: " + file);
-    public Task RestoreAsync(string file) => Guard(async () => { await repository.RestoreAsync(file); await Refresh(); }, "Data berhasil dipulihkan");
 }

@@ -4,15 +4,17 @@ using Microsoft.Data.Sqlite;
 
 namespace MedicalStore.Core;
 
-public class StoreRepository(AppPaths paths)
+public partial class StoreRepository(AppPaths paths)
 {
     private static readonly string[] Tables = ["products", "cart", "orders", "settings"];
-    private const int SchemaVersion = 2;
+    private const int SchemaVersion = 3;
     private const string ProductColumns = """
         p.id, p.name, p.category, p.price, p.stock, p.description, p.prescription,
         (SELECT COALESCE(SUM(CAST(s.value AS INTEGER)),0) FROM settings s JOIN orders o
-           ON s.key = 'item:' || o.id || ':' || p.id WHERE o.status <> 'Dibatalkan'),
-        p.updated
+           ON s.key = 'item:' || o.id || ':' || p.id WHERE o.status NOT IN ('Cancelled','Rejected') AND o.paid = ''),
+        p.updated, p.brand, p.reg_no, p.form, p.min_stock, p.expiry,
+        (SELECT COALESCE(SUM(CAST(s.value AS INTEGER)),0) FROM settings s JOIN orders o
+           ON s.key = 'item:' || o.id || ':' || p.id WHERE o.paid <> '')
         """;
 
     private SqliteConnection Open(string file, SqliteOpenMode mode = SqliteOpenMode.ReadWriteCreate)
@@ -53,12 +55,14 @@ public class StoreRepository(AppPaths paths)
             CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             """);
         // Katalog awal hanya ditulis sekali; update aplikasi tidak menimpa data pengguna.
-        if (Convert.ToInt64(Cmd(c, t, "SELECT COUNT(*) FROM products").ExecuteScalar()) == 0)
-            {
-                Migrate(c, t);
-                foreach (var p in Seed()) Upsert(c, t, p);
-            }
         Migrate(c, t);
+        if (Cmd(c, t, "SELECT 1 FROM settings WHERE key='seeded'").ExecuteScalar() is null)
+        {
+            if (Convert.ToInt64(Cmd(c, t, "SELECT COUNT(*) FROM products").ExecuteScalar()) == 0)
+                foreach (var p in Seed()) Upsert(c, t, p);
+            Exec(c, t, "INSERT INTO settings VALUES('seeded','1')");
+        }
+        Exec(c, t, "INSERT OR IGNORE INTO categories SELECT DISTINCT category FROM products");
         t.Commit();
     });
 
@@ -78,6 +82,24 @@ public class StoreRepository(AppPaths paths)
             CREATE TABLE IF NOT EXISTS stock_alerts(product_id TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS preorders(id TEXT PRIMARY KEY, product_id TEXT NOT NULL, name TEXT NOT NULL,
               qty INTEGER NOT NULL CHECK(qty > 0), contact TEXT NOT NULL, created TEXT NOT NULL);
+            """);
+        Add("products", "brand", "TEXT NOT NULL DEFAULT ''");
+        Add("products", "reg_no", "TEXT NOT NULL DEFAULT ''");
+        Add("products", "form", "TEXT NOT NULL DEFAULT ''");
+        Add("products", "min_stock", "INTEGER NOT NULL DEFAULT 5");
+        Add("products", "expiry", "TEXT NOT NULL DEFAULT ''");
+        Add("orders", "paid", "TEXT NOT NULL DEFAULT ''");
+        Add("orders", "note", "TEXT NOT NULL DEFAULT ''");
+        Exec(c, t, """
+            CREATE TABLE IF NOT EXISTS categories(name TEXT PRIMARY KEY);
+            CREATE TABLE IF NOT EXISTS users(username TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, role TEXT NOT NULL,
+              active INTEGER NOT NULL DEFAULT 1, failed INTEGER NOT NULL DEFAULT 0, locked TEXT NOT NULL DEFAULT '');
+            CREATE TABLE IF NOT EXISTS audit(at TEXT NOT NULL, user TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS stock_moves(at TEXT NOT NULL, product_id TEXT NOT NULL, qty INTEGER NOT NULL, kind TEXT NOT NULL, note TEXT NOT NULL, user TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS notifications(at TEXT NOT NULL, message TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS sync_history(at TEXT NOT NULL, ok INTEGER NOT NULL, count INTEGER NOT NULL, message TEXT NOT NULL);
+            UPDATE orders SET status='Pending' WHERE status='Menunggu konfirmasi';
+            UPDATE orders SET status='Cancelled' WHERE status='Dibatalkan';
             """);
         Exec(c, t, $"PRAGMA user_version={SchemaVersion}");
     }
@@ -158,7 +180,8 @@ public class StoreRepository(AppPaths paths)
     });
 
     private static Product ReadProduct(SqliteDataReader r) =>
-        new(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt64(3), r.GetInt64(4), r.GetString(5), r.GetInt64(6) == 1, r.GetInt64(7), r.GetString(8));
+        new(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt64(3), r.GetInt64(4), r.GetString(5), r.GetInt64(6) == 1, r.GetInt64(7), r.GetString(8),
+            r.GetString(9), r.GetString(10), r.GetString(11), r.GetInt64(12), r.GetString(13), r.GetInt64(14));
 
     public Task<List<Product>> ProductsAsync() => Task.Run(() =>
     {
@@ -179,7 +202,7 @@ public class StoreRepository(AppPaths paths)
     {
         using var r = Cmd(c, t, $"SELECT {ProductColumns}, cart.qty FROM cart JOIN products p ON p.id = cart.product_id ORDER BY cart.rowid").ExecuteReader();
         var list = new List<CartLine>();
-        while (r.Read()) list.Add(new CartLine(ReadProduct(r), r.GetInt64(9)));
+        while (r.Read()) list.Add(new CartLine(ReadProduct(r), r.GetInt64(15)));
         return list;
     }
 
@@ -196,6 +219,7 @@ public class StoreRepository(AppPaths paths)
                 if (!r.Read()) throw new StoreException("Produk tidak ditemukan.");
                 var p = ReadProduct(r);
                 if (p.RequiresPrescription) throw new StoreException("Produk resep memerlukan verifikasi apoteker.");
+                if (p.Expired) throw new StoreException($"{p.Name} sudah kedaluwarsa.");
                 if (qty > p.Stock) throw new StoreException(p.Stock == 0 ? $"{p.Name} sedang habis." : $"Stok {p.Name} tersisa {p.Stock}.");
             }
             Exec(c, t, "INSERT INTO cart VALUES($p0,$p1) ON CONFLICT(product_id) DO UPDATE SET qty=$p1", productId, qty);
@@ -216,16 +240,21 @@ public class StoreRepository(AppPaths paths)
         var cart = ReadCart(c, t);
         if (cart.Count == 0) throw new StoreException("Keranjang kosong.");
         foreach (var line in cart)
+            if (line.Product.Expired) throw new StoreException($"{line.Product.Name} sudah kedaluwarsa.");
+        foreach (var line in cart)
             if (Exec(c, t, "UPDATE products SET stock=stock-$p1 WHERE id=$p0 AND stock>=$p1", line.Product.Id, line.Qty) != 1)
                 throw new StoreException($"Stok {line.Product.Name} tidak cukup.");
 
         var items = string.Join("\n", cart.Select(l => $"{l.Qty} × {l.Product.Name}"));
         var order = new Order("ORD-" + Guid.NewGuid().ToString("N")[..10].ToUpperInvariant(), DateTime.Now,
-            "Menunggu konfirmasi", new Customer(name, phone, customer.Address.Trim()), cart.Sum(l => l.Subtotal), items);
+            "Awaiting Payment", new Customer(name, phone, customer.Address.Trim()), cart.Sum(l => l.Subtotal), items);
         Exec(c, t, "INSERT INTO orders(id,created,status,name,phone,address,total,items) VALUES($p0,$p1,$p2,$p3,$p4,$p5,$p6,$p7)", order.Id, order.CreatedAt.ToString("O"),
             order.Status, name, phone, order.Customer.Address, order.Total, items);
         foreach (var line in cart) Exec(c, t, "INSERT INTO settings VALUES($p0,$p1)", $"item:{order.Id}:{line.Product.Id}", line.Qty.ToString());
         Exec(c, t, "DELETE FROM cart");
+        foreach (var line in cart) Move(c, t, line.Product.Id, -line.Qty, "Penjualan", order.Id, "pelanggan");
+        Note(c, t, $"Pesanan baru {order.Id} ({Format.Rupiah(order.Total)}) menunggu pembayaran.");
+        foreach (var line in cart) NoteStock(c, t, line.Product.Id);
         t.Commit();
         return order;
     });
@@ -233,7 +262,7 @@ public class StoreRepository(AppPaths paths)
     public Task<List<Order>> OrdersAsync() => Task.Run(() =>
     {
         using var c = Open(paths.Database);
-        using var r = Cmd(c, null, "SELECT id,created,status,name,phone,address,total,items,payment FROM orders ORDER BY created DESC").ExecuteReader();
+        using var r = Cmd(c, null, "SELECT id,created,status,name,phone,address,total,items,payment FROM orders ORDER BY created DESC, rowid DESC").ExecuteReader();
         var list = new List<Order>();
         while (r.Read())
             list.Add(new Order(r.GetString(0), DateTime.Parse(r.GetString(1), null, System.Globalization.DateTimeStyles.RoundtripKind),
@@ -241,18 +270,8 @@ public class StoreRepository(AppPaths paths)
         return list;
     });
 
-    public Task CancelOrderAsync(string id) => Task.Run(() =>
-    {
-        using var c = Open(paths.Database);
-        using var t = c.BeginTransaction();
-        if (Exec(c, t, "UPDATE orders SET status='Dibatalkan' WHERE id=$p0 AND status<>'Dibatalkan'", id) != 1)
-            throw new StoreException("Pesanan sudah dibatalkan.");
-        Exec(c, t, """
-            UPDATE products SET stock = stock + COALESCE(
-              (SELECT CAST(value AS INTEGER) FROM settings WHERE key = 'item:' || $p0 || ':' || products.id), 0)
-            """, id);
-        t.Commit();
-    });
+    /// <summary>Pembatalan oleh pelanggan, hanya sebelum dibayar.</summary>
+    public Task CancelOrderAsync(string id) => SetStatusAsync(id, "Cancelled", "pelanggan");
 
     public Task<string> GetSettingAsync(string key) => Task.Run(() =>
     {

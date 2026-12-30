@@ -102,7 +102,8 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --target "$GITHUB_SHA" --title "Medical Store $VERSION" --notes-file RELEASE_NOTES.md
+            PRE=$([ -f PRERELEASE ] && echo --prerelease || true)
+            gh release create "$TAG" "${FILES[@]}" $PRE --target "$GITHUB_SHA" --title "Medical Store $VERSION" --notes-file RELEASE_NOTES.md
           fi
 
   # Ringkasan hasil dan log disimpan di branch ci-logs agar mudah diperiksa

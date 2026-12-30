@@ -1,10 +1,12 @@
 namespace MedicalStore.Core;
 
 public record Product(string Id, string Name, string Category, long Price, long Stock, string Description, bool RequiresPrescription,
-    long Reserved = 0, string UpdatedAt = "")
+    long Reserved = 0, string UpdatedAt = "", string Brand = "", string RegistrationNo = "", string Form = "",
+    long MinStock = 5, string Expiry = "", long Sold = 0)
 {
-    public const long LowStockLimit = 5;
-    public string StockStatus => Stock <= 0 ? "Out of Stock" : Stock <= LowStockLimit ? "Low Stock" : "In Stock";
+    public bool Expired => DateTime.TryParseExact(Expiry, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
+        System.Globalization.DateTimeStyles.None, out var d) && d < DateTime.Today;
+    public string StockStatus => Expired ? "Expired" : Stock <= 0 ? "Out of Stock" : Stock <= MinStock ? "Low Stock" : "In Stock";
 }
 public record CartLine(Product Product, long Qty)
 {
