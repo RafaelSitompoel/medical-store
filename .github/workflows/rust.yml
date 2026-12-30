@@ -1,0 +1,38 @@
+name: Build versi uji Rust
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["rust/**", ".github/workflows/rust.yml"]
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release
+      - run: cargo build --release
+      - name: Buat installer
+        shell: pwsh
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y }
+            $env:PATH += ";${env:ProgramFiles(x86)}\NSIS"
+          }
+          makensis installer.nsi
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item target\release\medicalstore.exe MedicalStore-Rust-Uji-Portable.exe
+          Get-FileHash *.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" } | Tee-Object SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MedicalStore-Rust-Uji
+          path: |
+            rust/*.exe
+            rust/SHA256SUMS.txt
+          if-no-files-found: error
