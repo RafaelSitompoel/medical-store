@@ -27,7 +27,7 @@ jobs:
         with: { node-version: 22 }
       - name: Ambil installer dari Releases
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release download -D in   # rilis terbaru
+        run: gh release download -p 'MedicalStore-*' -D in   # rilis terbaru
       - name: Build website
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
