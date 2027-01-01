@@ -1,0 +1,1542 @@
+  Determining projects to restore...
+  Restored /home/runner/work/medical-store/medical-store/desktop/MedicalStore.Core/MedicalStore.Core.csproj (in 2.08 sec).
+  Restored /home/runner/work/medical-store/medical-store/desktop/MedicalStore.LocalApi/MedicalStore.LocalApi.csproj (in 2.08 sec).
+  Restored /home/runner/work/medical-store/medical-store/desktop/MedicalStore.App/MedicalStore.App.csproj (in 3.25 sec).
+  MedicalStore.Core -> /home/runner/work/medical-store/medical-store/desktop/MedicalStore.Core/bin/Release/net10.0/MedicalStore.Core.dll
+  MedicalStore.LocalApi -> /home/runner/work/medical-store/medical-store/desktop/MedicalStore.LocalApi/bin/Release/net10.0/MedicalStore.LocalApi.dll
+  MedicalStore.App -> /home/runner/work/medical-store/medical-store/desktop/MedicalStore.App/bin/Release/net10.0/linux-x64/MedicalStore.dll
+  MedicalStore.App -> /home/runner/work/medical-store/medical-store/out/linux-x64/
+dpkg-deb: building package 'medicalstore' in '/home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.deb'.
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.efHL1J
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.7rGUov
++ umask 022
++ cd /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build
++ /usr/bin/rm -rf /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build/BUILDROOT
++ /usr/bin/mkdir -p /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build
++ /usr/bin/mkdir /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build/BUILDROOT
++ cp -a /home/runner/work/medical-store/medical-store/out/pkg/tree/. /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build/BUILDROOT/
++ /usr/lib/rpm/brp-compress /usr
++ /usr/lib/rpm/brp-strip /bin/true
++ /usr/lib/rpm/brp-strip-static-archive /bin/true
++ /usr/lib/rpm/brp-strip-comment-note /bin/true /usr/bin/objdump
++ /usr/lib/rpm/brp-remove-la-files
+Processing files: medicalstore-1.3.0-1.x86_64
+warning: absolute symlink: /usr/bin/medicalstore -> /opt/medicalstore/MedicalStore
+Provides: medicalstore = 1.3.0-1 medicalstore(x86-64) = 1.3.0-1
+Requires(rpmlib): rpmlib(LargeFiles) <= 4.12.0-1
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build/BUILDROOT
+Wrote: /home/runner/work/medical-store/medical-store/out/pkg/rpm/RPMS/x86_64/medicalstore-1.3.0-1.x86_64.rpm
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.Gb28a7
++ umask 022
++ cd /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build
++ test -d /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build
++ rm -rf /home/runner/work/medical-store/medical-store/out/pkg/rpm/BUILD/medicalstore-1.3.0-build
++ RPM_EC=0
++ jobs -p
++ exit 0
+
+RPM build warnings:
+    absolute symlink: /usr/bin/medicalstore -> /opt/medicalstore/MedicalStore
+appimagetool, continuous build (git version 11d54c9), build 370 built on 2026-11-06 00:47:16 UTC
+Using architecture x86_64
+/home/runner/work/medical-store/medical-store/out/pkg/AppDir should be packaged as /home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.AppImage
+::warning::AppStream upstream metadata is missing, please consider creating it in usr/share/metainfo/medicalstore.appdata.xml.Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopAppsfor more information or use the generator athttps://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+Generating squashfs...
+Downloading runtime file from https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64
+Downloaded runtime binary of size 944632
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on /home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.AppImage, block size 131072.
+[=============================================================\] 1255/1255 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 52240.05 Kbytes (51.02 Mbytes)
+	39.80% of uncompressed filesystem size (131251.27 Kbytes)
+Inode table size 6586 bytes (6.43 Kbytes)
+	40.78% of uncompressed inode table size (16149 bytes)
+Directory table size 4873 bytes (4.76 Kbytes)
+	32.33% of uncompressed directory table size (15072 bytes)
+Number of duplicate files found 1
+Number of inodes 377
+Number of files 374
+Number of fragments 116
+Number of symbolic links 0
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 3
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to appimage.github.io, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+
+################################################################################
+#  appimagetool: 361 WARNINGS ABOUT YOUR APPDIR - PLEASE FIX THEM
+################################################################################
+If these are not fixed, this AppImage would very likely FAIL the automated tests
+at https://appimage.github.io, and may crash with 'Permission
+denied' or similar errors for users other than you.
+appimagetool exits with code 0 because of warnings only. THIS MAY CHANGE IN A
+FUTURE VERSION, when these warnings may become errors that stop the build.
+
+::warning::Problem 1/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Http.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Http.dll'
+
+::warning::Problem 2/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.AsyncEnumerable.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.AsyncEnumerable.dll'
+
+::warning::Problem 3/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Pipelines.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Pipelines.dll'
+
+::warning::Problem 4/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HttpLogging.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HttpLogging.dll'
+
+::warning::Problem 5/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encoding.Extensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encoding.Extensions.dll'
+
+::warning::Problem 6/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.AccessControl.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.AccessControl.dll'
+
+::warning::Problem 7/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Rewrite.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Rewrite.dll'
+
+::warning::Problem 8/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Hosting.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Hosting.dll'
+
+::warning::Problem 9/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.WebEncoders.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.WebEncoders.dll'
+
+::warning::Problem 10/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.dll'
+
+::warning::Problem 11/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HttpsPolicy.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HttpsPolicy.dll'
+
+::warning::Problem 12/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XPath.XDocument.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XPath.XDocument.dll'
+
+::warning::Problem 13/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.Extensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.Extensions.dll'
+
+::warning::Problem 14/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.ThreadPool.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.ThreadPool.dll'
+
+::warning::Problem 15/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.dll'
+
+::warning::Problem 16/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.KeyPerFile.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.KeyPerFile.dll'
+
+::warning::Problem 17/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.RazorPages.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.RazorPages.dll'
+
+::warning::Problem 18/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Configuration.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Configuration.dll'
+
+::warning::Problem 19/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.dll'
+
+::warning::Problem 20/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SQLitePCLRaw.provider.e_sqlite3.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SQLitePCLRaw.provider.e_sqlite3.dll'
+
+::warning::Problem 21/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.EnvironmentVariables.dll'
+
+::warning::Problem 22/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Abstractions.dll'
+
+::warning::Problem 23/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.DependencyInjection.Abstractions.dll'
+
+::warning::Problem 24/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Caching.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Caching.Abstractions.dll'
+
+::warning::Problem 25/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Tools.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Tools.dll'
+
+::warning::Problem 26/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Debug.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Debug.dll'
+
+::warning::Problem 27/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XmlSerializer.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XmlSerializer.dll'
+
+::warning::Problem 28/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Connections.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Connections.dll'
+
+::warning::Problem 29/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Loader.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Loader.dll'
+
+::warning::Problem 30/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.dll'
+
+::warning::Problem 31/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.ObjectPool.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.ObjectPool.dll'
+
+::warning::Problem 32/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Diagnostics.HealthChecks.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Diagnostics.HealthChecks.dll'
+
+::warning::Problem 33/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.OutputCaching.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.OutputCaching.dll'
+
+::warning::Problem 34/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.dll'
+
+::warning::Problem 35/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Cors.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Cors.dll'
+
+::warning::Problem 36/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Hosting.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Hosting.Abstractions.dll'
+
+::warning::Problem 37/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.Specialized.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.Specialized.dll'
+
+::warning::Problem 38/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Abstractions.dll'
+
+::warning::Problem 39/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.dll'
+
+::warning::Problem 40/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Binder.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Binder.dll'
+
+::warning::Problem 41/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/MicroCom.Runtime.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/MicroCom.Runtime.dll'
+
+::warning::Problem 42/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.Uri.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.Uri.dll'
+
+::warning::Problem 43/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Data.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Data.dll'
+
+::warning::Problem 44/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Pkcs.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Pkcs.dll'
+
+::warning::Problem 45/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.Cookies.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.Cookies.dll'
+
+::warning::Problem 46/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.IISIntegration.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.IISIntegration.dll'
+
+::warning::Problem 47/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Razor.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Razor.dll'
+
+::warning::Problem 48/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Localization.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Localization.Abstractions.dll'
+
+::warning::Problem 49/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Numerics.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Numerics.dll'
+
+::warning::Problem 50/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Diagnostics.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Diagnostics.Abstractions.dll'
+
+::warning::Problem 51/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.dll'
+
+::warning::Problem 52/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Metadata.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Metadata.dll'
+
+::warning::Problem 53/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.VisualBasic.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.VisualBasic.dll'
+
+::warning::Problem 54/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.HealthChecks.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.HealthChecks.dll'
+
+::warning::Problem 55/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebClient.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebClient.dll'
+
+::warning::Problem 56/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Diagnostics.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Diagnostics.dll'
+
+::warning::Problem 57/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Forms.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Forms.dll'
+
+::warning::Problem 58/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Memory.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Memory.dll'
+
+::warning::Problem 59/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Primitives.dll'
+
+::warning::Problem 60/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Formatters.Xml.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Formatters.Xml.dll'
+
+::warning::Problem 61/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.Expressions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.Expressions.dll'
+
+::warning::Problem 62/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebProxy.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebProxy.dll'
+
+::warning::Problem 63/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Overlapped.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Overlapped.dll'
+
+::warning::Problem 64/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Process.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Process.dll'
+
+::warning::Problem 65/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ObjectModel.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ObjectModel.dll'
+
+::warning::Problem 66/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/CommunityToolkit.Mvvm.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/CommunityToolkit.Mvvm.dll'
+
+::warning::Problem 67/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.DataAnnotations.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.DataAnnotations.dll'
+
+::warning::Problem 68/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Metal.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Metal.dll'
+
+::warning::Problem 69/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll'
+
+::warning::Problem 70/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.SecureString.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.SecureString.dll'
+
+::warning::Problem 71/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encoding.CodePages.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encoding.CodePages.dll'
+
+::warning::Problem 72/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll'
+
+::warning::Problem 73/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SkiaSharp.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SkiaSharp.dll'
+
+::warning::Problem 74/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ServiceProcess.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ServiceProcess.dll'
+
+::warning::Problem 75/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.UserSecrets.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.UserSecrets.dll'
+
+::warning::Problem 76/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libclrgcexp.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libclrgcexp.so'
+
+::warning::Problem 77/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.DataProtection.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.DataProtection.dll'
+
+::warning::Problem 78/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.IsolatedStorage.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.IsolatedStorage.dll'
+
+::warning::Problem 79/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll'
+
+::warning::Problem 80/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Emit.Lightweight.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Emit.Lightweight.dll'
+
+::warning::Problem 81/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll'
+
+::warning::Problem 82/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.StaticFiles.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.StaticFiles.dll'
+
+::warning::Problem 83/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.CookiePolicy.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.CookiePolicy.dll'
+
+::warning::Problem 84/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.OpenGL.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.OpenGL.dll'
+
+::warning::Problem 85/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Html.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Html.Abstractions.dll'
+
+::warning::Problem 86/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.ApiExplorer.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.ApiExplorer.dll'
+
+::warning::Problem 87/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Base.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Base.dll'
+
+::warning::Problem 88/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.VisualBasic.Core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.VisualBasic.Core.dll'
+
+::warning::Problem 89/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HttpOverrides.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HttpOverrides.dll'
+
+::warning::Problem 90/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.dll'
+
+::warning::Problem 91/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.X11.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.X11.dll'
+
+::warning::Problem 92/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Ini.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Ini.dll'
+
+::warning::Problem 93/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Identity.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Identity.dll'
+
+::warning::Problem 94/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.EventSource.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.EventSource.dll'
+
+::warning::Problem 95/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.Dataflow.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.Dataflow.dll'
+
+::warning::Problem 96/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Routing.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Routing.dll'
+
+::warning::Problem 97/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.Protocols.Json.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.Protocols.Json.dll'
+
+::warning::Problem 98/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.Parallel.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Tasks.Parallel.dll'
+
+::warning::Problem 99/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/mscorlib.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/mscorlib.dll'
+
+::warning::Problem 100/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.Watcher.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.Watcher.dll'
+
+::warning::Problem 101/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll'
+
+::warning::Problem 102/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.CompilerServices.VisualC.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.CompilerServices.VisualC.dll'
+
+::warning::Problem 103/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.CoreLib.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.CoreLib.dll'
+
+::warning::Problem 104/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XDocument.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XDocument.dll'
+
+::warning::Problem 105/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Tracing.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Tracing.dll'
+
+::warning::Problem 106/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.RateLimiting.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.RateLimiting.dll'
+
+::warning::Problem 107/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Markup.Xaml.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Markup.Xaml.dll'
+
+::warning::Problem 108/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.EventLog.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.EventLog.dll'
+
+::warning::Problem 109/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SQLitePCLRaw.core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SQLitePCLRaw.core.dll'
+
+::warning::Problem 110/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.DependencyInjection.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.DependencyInjection.dll'
+
+::warning::Problem 111/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Xml.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Xml.dll'
+
+::warning::Problem 112/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Composite.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Composite.dll'
+
+::warning::Problem 113/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Embedded.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Embedded.dll'
+
+::warning::Problem 114/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Server.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Server.dll'
+
+::warning::Problem 115/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Desktop.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Desktop.dll'
+
+::warning::Problem 116/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.TraceSource.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.TraceSource.dll'
+
+::warning::Problem 117/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.CSharp.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.CSharp.dll'
+
+::warning::Problem 118/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Formats.Asn1.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Formats.Asn1.dll'
+
+::warning::Problem 119/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.FileSystem.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.FileSystem.dll'
+
+::warning::Problem 120/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/netstandard.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/netstandard.dll'
+
+::warning::Problem 121/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.OAuth.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.OAuth.dll'
+
+::warning::Problem 122/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.JSInterop.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.JSInterop.dll'
+
+::warning::Problem 123/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.Core.dll'
+
+::warning::Problem 124/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libcoreclrtraceptprovider.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libcoreclrtraceptprovider.so'
+
+::warning::Problem 125/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.TypeExtensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.TypeExtensions.dll'
+
+::warning::Problem 126/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Localization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Localization.dll'
+
+::warning::Problem 127/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Extensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Extensions.dll'
+
+::warning::Problem 128/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Drawing.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Drawing.Primitives.dll'
+
+::warning::Problem 129/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Razor.Runtime.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Razor.Runtime.dll'
+
+::warning::Problem 130/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Remote.Protocol.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Remote.Protocol.dll'
+
+::warning::Problem 131/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libe_sqlite3.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libe_sqlite3.so'
+
+::warning::Problem 132/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Localization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Localization.dll'
+
+::warning::Problem 133/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.IIS.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.IIS.dll'
+
+::warning::Problem 134/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.dll'
+
+::warning::Problem 135/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Intrinsics.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Intrinsics.dll'
+
+::warning::Problem 136/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.Primitives.dll'
+
+::warning::Problem 137/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.AccessControl.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.AccessControl.dll'
+
+::warning::Problem 138/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.TagHelpers.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.TagHelpers.dll'
+
+::warning::Problem 139/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.AccessControl.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.AccessControl.dll'
+
+::warning::Problem 140/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Numerics.Vectors.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Numerics.Vectors.dll'
+
+::warning::Problem 141/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Xml.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Xml.dll'
+
+::warning::Problem 142/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Core.dll'
+
+::warning::Problem 143/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Claims.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Claims.dll'
+
+::warning::Problem 144/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.RequestDecompression.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.RequestDecompression.dll'
+
+::warning::Problem 145/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.dll'
+
+::warning::Problem 146/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Extensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Extensions.dll'
+
+::warning::Problem 147/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.IO.Compression.Native.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.IO.Compression.Native.so'
+
+::warning::Problem 148/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Pipes.AccessControl.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Pipes.AccessControl.dll'
+
+::warning::Problem 149/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Json.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Json.dll'
+
+::warning::Problem 150/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Core.dll'
+
+::warning::Problem 151/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.DesignerSupport.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.DesignerSupport.dll'
+
+::warning::Problem 152/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libclrjit.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libclrjit.so'
+
+::warning::Problem 153/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Caching.Memory.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Caching.Memory.dll'
+
+::warning::Problem 154/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.TextWriterTraceListener.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.TextWriterTraceListener.dll'
+
+::warning::Problem 155/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll'
+
+::warning::Problem 156/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Win32.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Win32.Primitives.dll'
+
+::warning::Problem 157/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Resources.Writer.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Resources.Writer.dll'
+
+::warning::Problem 158/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.DataProtection.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.DataProtection.Abstractions.dll'
+
+::warning::Problem 159/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.Concurrent.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.Concurrent.dll'
+
+::warning::Problem 160/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.Xml.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.Xml.dll'
+
+::warning::Problem 161/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Json.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Json.dll'
+
+::warning::Problem 162/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Dynamic.Runtime.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Dynamic.Runtime.dll'
+
+::warning::Problem 163/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.ZipFile.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.ZipFile.dll'
+
+::warning::Problem 164/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Endpoints.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Endpoints.dll'
+
+::warning::Problem 165/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Connections.Common.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Connections.Common.dll'
+
+::warning::Problem 166/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.HttpSys.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.HttpSys.dll'
+
+::warning::Problem 167/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Resources.ResourceManager.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Resources.ResourceManager.dll'
+
+::warning::Problem 168/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Skia.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Skia.dll'
+
+::warning::Problem 169/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Ping.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Ping.dll'
+
+::warning::Problem 170/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.Immutable.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.Immutable.dll'
+
+::warning::Problem 171/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileSystemGlobbing.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileSystemGlobbing.dll'
+
+::warning::Problem 172/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Data.Common.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Data.Common.dll'
+
+::warning::Problem 173/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Routing.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Routing.Abstractions.dll'
+
+::warning::Problem 174/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.Brotli.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Compression.Brotli.dll'
+
+::warning::Problem 175/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Primitives.dll'
+
+::warning::Problem 176/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Fonts.Inter.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Fonts.Inter.dll'
+
+::warning::Problem 177/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XPath.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XPath.dll'
+
+::warning::Problem 178/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebSockets.Client.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebSockets.Client.dll'
+
+::warning::Problem 179/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.dll'
+
+::warning::Problem 180/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.Abstractions.dll'
+
+::warning::Problem 181/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Http.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Http.dll'
+
+::warning::Problem 182/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.dll'
+
+::warning::Problem 183/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Globalization.Calendars.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Globalization.Calendars.dll'
+
+::warning::Problem 184/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Primitives.dll'
+
+::warning::Problem 185/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.ServerSentEvents.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.ServerSentEvents.dll'
+
+::warning::Problem 186/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Emit.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Emit.dll'
+
+::warning::Problem 187/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Hosting.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Hosting.dll'
+
+::warning::Problem 188/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.Core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.Core.dll'
+
+::warning::Problem 189/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Encoding.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Encoding.dll'
+
+::warning::Problem 190/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Formatters.Json.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Formatters.Json.dll'
+
+::warning::Problem 191/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Security.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Security.dll'
+
+::warning::Problem 192/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Server.Kestrel.dll'
+
+::warning::Problem 193/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Net.Security.Native.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Net.Security.Native.so'
+
+::warning::Problem 194/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Connections.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Connections.Abstractions.dll'
+
+::warning::Problem 195/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Channels.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Channels.dll'
+
+::warning::Problem 196/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.dll'
+
+::warning::Problem 197/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Tmds.DBus.Protocol.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Tmds.DBus.Protocol.dll'
+
+::warning::Problem 198/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Win32.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Win32.dll'
+
+::warning::Problem 199/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.HttpListener.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.HttpListener.dll'
+
+::warning::Problem 200/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.Primitives.dll'
+
+::warning::Problem 201/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Json.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Json.dll'
+
+::warning::Problem 202/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Controls.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Controls.dll'
+
+::warning::Problem 203/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Buffers.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Buffers.dll'
+
+::warning::Problem 204/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Authorization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Authorization.dll'
+
+::warning::Problem 205/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Quic.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Quic.dll'
+
+::warning::Problem 206/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SQLitePCLRaw.batteries_v2.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/SQLitePCLRaw.batteries_v2.dll'
+
+::warning::Problem 207/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libclrgc.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libclrgc.so'
+
+::warning::Problem 208/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.AppContext.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.AppContext.dll'
+
+::warning::Problem 209/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Thread.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Thread.dll'
+
+::warning::Problem 210/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Numerics.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Numerics.dll'
+
+::warning::Problem 211/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.InteropServices.JavaScript.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.InteropServices.JavaScript.dll'
+
+::warning::Problem 212/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.BearerToken.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.BearerToken.dll'
+
+::warning::Problem 213/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Session.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Session.dll'
+
+::warning::Problem 214/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Globalization.Native.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Globalization.Native.so'
+
+::warning::Problem 215/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Pipes.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.Pipes.dll'
+
+::warning::Problem 216/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Web.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Web.dll'
+
+::warning::Problem 217/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.ResponseCompression.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.ResponseCompression.dll'
+
+::warning::Problem 218/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.Abstractions.dll'
+
+::warning::Problem 219/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.RateLimiting.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.RateLimiting.dll'
+
+::warning::Problem 220/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.dll'
+
+::warning::Problem 221/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.Annotations.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.Annotations.dll'
+
+::warning::Problem 222/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.WebSockets.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.WebSockets.dll'
+
+::warning::Problem 223/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.dll'
+
+::warning::Problem 224/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Net.Http.Headers.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Net.Http.Headers.dll'
+
+::warning::Problem 225/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Themes.Fluent.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Themes.Fluent.dll'
+
+::warning::Problem 226/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libHarfBuzzSharp.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libHarfBuzzSharp.so'
+
+::warning::Problem 227/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.DispatchProxy.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.DispatchProxy.dll'
+
+::warning::Problem 228/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.DriveInfo.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.DriveInfo.dll'
+
+::warning::Problem 229/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.dll'
+
+::warning::Problem 230/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.Queryable.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.Queryable.dll'
+
+::warning::Problem 231/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Results.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Results.dll'
+
+::warning::Problem 232/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Resources.Reader.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Resources.Reader.dll'
+
+::warning::Problem 233/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Transactions.Local.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Transactions.Local.dll'
+
+::warning::Problem 234/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/WindowsBase.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/WindowsBase.dll'
+
+::warning::Problem 235/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Windows.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Windows.dll'
+
+::warning::Problem 236/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.DiagnosticSource.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.DiagnosticSource.dll'
+
+::warning::Problem 237/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ServiceModel.Web.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ServiceModel.Web.dll'
+
+::warning::Problem 238/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.CompilerServices.Unsafe.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.CompilerServices.Unsafe.dll'
+
+::warning::Problem 239/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Features.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Features.dll'
+
+::warning::Problem 240/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Vulkan.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Vulkan.dll'
+
+::warning::Problem 241/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.TypeConverter.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.TypeConverter.dll'
+
+::warning::Problem 242/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Web.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.Web.dll'
+
+::warning::Problem 243/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Options.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Options.dll'
+
+::warning::Problem 244/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Abstractions.dll'
+
+::warning::Problem 245/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.FreeDesktop.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.FreeDesktop.dll'
+
+::warning::Problem 246/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.FileVersionInfo.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.FileVersionInfo.dll'
+
+::warning::Problem 247/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Cryptography.Internal.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Cryptography.Internal.dll'
+
+::warning::Problem 248/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebHeaderCollection.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebHeaderCollection.dll'
+
+::warning::Problem 249/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.TraceSource.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.TraceSource.dll'
+
+::warning::Problem 250/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.dll'
+
+::warning::Problem 251/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authorization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authorization.dll'
+
+::warning::Problem 252/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.NonGeneric.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.NonGeneric.dll'
+
+::warning::Problem 253/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encoding.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encoding.dll'
+
+::warning::Problem 254/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Drawing.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Drawing.dll'
+
+::warning::Problem 255/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Features.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Features.dll'
+
+::warning::Problem 256/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Data.DataSetExtensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Data.DataSetExtensions.dll'
+
+::warning::Problem 257/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Cors.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Cors.dll'
+
+::warning::Problem 258/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Principal.Windows.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Principal.Windows.dll'
+
+::warning::Problem 259/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Options.ConfigurationExtensions.dll'
+
+::warning::Problem 260/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.Core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authentication.Core.dll'
+
+::warning::Problem 261/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll'
+
+::warning::Problem 262/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.InteropServices.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.InteropServices.dll'
+
+::warning::Problem 263/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HostFiltering.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.HostFiltering.dll'
+
+::warning::Problem 264/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Dialogs.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Dialogs.dll'
+
+::warning::Problem 265/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/HarfBuzzSharp.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/HarfBuzzSharp.dll'
+
+::warning::Problem 266/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Markup.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Markup.dll'
+
+::warning::Problem 267/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/createdump
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/createdump'
+
+::warning::Problem 268/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Csp.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Csp.dll'
+
+::warning::Problem 269/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Mail.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Mail.dll'
+
+::warning::Problem 270/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Razor.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Razor.dll'
+
+::warning::Problem 271/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.UnmanagedMemoryStream.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.UnmanagedMemoryStream.dll'
+
+::warning::Problem 272/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libhostfxr.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libhostfxr.so'
+
+::warning::Problem 273/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.Serialization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.Serialization.dll'
+
+::warning::Problem 274/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Identity.Stores.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Identity.Stores.dll'
+
+::warning::Problem 275/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Xml.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.Xml.dll'
+
+::warning::Problem 276/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.OpenSsl.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.OpenSsl.dll'
+
+::warning::Problem 277/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.Common.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.SignalR.Common.dll'
+
+::warning::Problem 278/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Transactions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Transactions.dll'
+
+::warning::Problem 279/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Console.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Console.dll'
+
+::warning::Problem 280/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Algorithms.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Algorithms.dll'
+
+::warning::Problem 281/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libmscordbi.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libmscordbi.so'
+
+::warning::Problem 282/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.MicroCom.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.MicroCom.dll'
+
+::warning::Problem 283/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Data.Sqlite.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Data.Sqlite.dll'
+
+::warning::Problem 284/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.dll'
+
+::warning::Problem 285/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Emit.ILGeneration.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Emit.ILGeneration.dll'
+
+::warning::Problem 286/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Security.Cryptography.Native.OpenSsl.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Security.Cryptography.Native.OpenSsl.so'
+
+::warning::Problem 287/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Formats.Cbor.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Formats.Cbor.dll'
+
+::warning::Problem 288/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.FileSystem.dll'
+
+::warning::Problem 289/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Identity.Core.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Identity.Core.dll'
+
+::warning::Problem 290/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authorization.Policy.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Authorization.Policy.dll'
+
+::warning::Problem 291/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libcoreclr.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libcoreclr.so'
+
+::warning::Problem 292/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Handles.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Handles.dll'
+
+::warning::Problem 293/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.Abstractions.dll'
+
+::warning::Problem 294/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Principal.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Principal.dll'
+
+::warning::Problem 295/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Metadata.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Metadata.dll'
+
+::warning::Problem 296/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XmlDocument.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.XmlDocument.dll'
+
+::warning::Problem 297/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Globalization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Globalization.dll'
+
+::warning::Problem 298/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.DataAnnotations.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.DataAnnotations.dll'
+
+::warning::Problem 299/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.NetworkInformation.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.NetworkInformation.dll'
+
+::warning::Problem 300/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libmscordaccore.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libmscordaccore.so'
+
+::warning::Problem 301/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Globalization.Extensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Globalization.Extensions.dll'
+
+::warning::Problem 302/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebSockets.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.WebSockets.dll'
+
+::warning::Problem 303/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.X509Certificates.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.X509Certificates.dll'
+
+::warning::Problem 304/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.EventLog.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.EventLog.dll'
+
+::warning::Problem 305/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Cng.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.Cng.dll'
+
+::warning::Problem 306/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Timer.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Threading.Timer.dll'
+
+::warning::Problem 307/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Collections.dll'
+
+::warning::Problem 308/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.DataContractSerialization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.DataContractSerialization.dll'
+
+::warning::Problem 309/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Win32.Automation.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Win32.Automation.dll'
+
+::warning::Problem 310/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Security.Cryptography.dll'
+
+::warning::Problem 311/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Debug.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Debug.dll'
+
+::warning::Problem 312/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.StaticAssets.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.StaticAssets.dll'
+
+::warning::Problem 313/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Web.HttpUtility.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Web.HttpUtility.dll'
+
+::warning::Problem 314/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Localization.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Localization.dll'
+
+::warning::Problem 315/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Localization.Routing.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Localization.Routing.dll'
+
+::warning::Problem 316/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Requests.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Requests.dll'
+
+::warning::Problem 317/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.dll'
+
+::warning::Problem 318/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Components.dll'
+
+::warning::Problem 319/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Antiforgery.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Antiforgery.dll'
+
+::warning::Problem 320/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.ServicePoint.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.ServicePoint.dll'
+
+::warning::Problem 321/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Native.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.Native.dll'
+
+::warning::Problem 322/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.Linq.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.Linq.dll'
+
+::warning::Problem 323/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Http.Json.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Http.Json.dll'
+
+::warning::Problem 324/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.WebUtilities.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.WebUtilities.dll'
+
+::warning::Problem 325/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ValueTuple.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ValueTuple.dll'
+
+::warning::Problem 326/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Avalonia.dll'
+
+::warning::Problem 327/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.CommandLine.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.CommandLine.dll'
+
+::warning::Problem 328/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encodings.Web.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.Encodings.Web.dll'
+
+::warning::Problem 329/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Hosting.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Hosting.Abstractions.dll'
+
+::warning::Problem 330/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.StackTrace.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.StackTrace.dll'
+
+::warning::Problem 331/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.NameResolution.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.NameResolution.dll'
+
+::warning::Problem 332/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Sockets.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Net.Sockets.dll'
+
+::warning::Problem 333/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libhostpolicy.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libhostpolicy.so'
+
+::warning::Problem 334/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Diagnostics.dll'
+
+::warning::Problem 335/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.dll'
+
+::warning::Problem 336/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.ResponseCaching.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.ResponseCaching.dll'
+
+::warning::Problem 337/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.EventBasedAsync.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.ComponentModel.EventBasedAsync.dll'
+
+::warning::Problem 338/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Console.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Console.dll'
+
+::warning::Problem 339/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Contracts.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Diagnostics.Contracts.dll'
+
+::warning::Problem 340/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.RegularExpressions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Text.RegularExpressions.dll'
+
+::warning::Problem 341/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.MemoryMappedFiles.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.IO.MemoryMappedFiles.dll'
+
+::warning::Problem 342/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Primitives.dll'
+
+::warning::Problem 343/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.ViewFeatures.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Mvc.ViewFeatures.dll'
+
+::warning::Problem 344/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Primitives.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Reflection.Primitives.dll'
+
+::warning::Problem 345/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Validation.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Validation.dll'
+
+::warning::Problem 346/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Abstractions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Abstractions.dll'
+
+::warning::Problem 347/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.ReaderWriter.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Xml.ReaderWriter.dll'
+
+::warning::Problem 348/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Physical.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.FileProviders.Physical.dll'
+
+::warning::Problem 349/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Formatters.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.Serialization.Formatters.dll'
+
+::warning::Problem 350/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Win32.Registry.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Win32.Registry.dll'
+
+::warning::Problem 351/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.Parallel.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Linq.Parallel.dll'
+
+::warning::Problem 352/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.FileExtensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Configuration.FileExtensions.dll'
+
+::warning::Problem 353/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.DataProtection.Extensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.DataProtection.Extensions.dll'
+
+::warning::Problem 354/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Native.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSystem.Native.so'
+
+::warning::Problem 355/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.InteropServices.RuntimeInformation.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Runtime.InteropServices.RuntimeInformation.dll'
+
+::warning::Problem 356/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.Xml.Linq.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Private.Xml.Linq.dll'
+
+::warning::Problem 357/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Options.DataAnnotations.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Options.DataAnnotations.dll'
+
+::warning::Problem 358/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Configuration.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.Extensions.Logging.Configuration.dll'
+
+::warning::Problem 359/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSkiaSharp.so
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/libSkiaSharp.so'
+
+::warning::Problem 360/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Formats.Tar.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/System.Formats.Tar.dll'
+
+::warning::Problem 361/361: /home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Extensions.dll
+       Problem: this program/script has mode 0744 (rwxr--r--), so some users (group and/or others) cannot execute it. AppImages are run by users other than the one who packaged them, who would get 'Permission denied'. It needs at least mode 0755 (rwxr-xr-x)
+       Fix:     chmod a+x '/home/runner/work/medical-store/medical-store/out/pkg/AppDir/usr/bin/Microsoft.AspNetCore.Http.Extensions.dll'
+
+To fix all read/execute permission warnings at once, run 'chmod -R a+rX' on the
+AppDir and package again (it does not fix setuid/setgid warnings).
+
+(Reminder: 361 warnings above, the AppImage was created anyway.)

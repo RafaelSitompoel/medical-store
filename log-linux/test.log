@@ -1,0 +1,219 @@
++++ dirname ./installer/linux/test.sh
+++ cd ./installer/linux/../..
+++ pwd
++ ROOT=/home/runner/work/medical-store/medical-store
++ OUT=/home/runner/work/medical-store/medical-store/out/release
++ export CI=true
++ CI=true
+++ mktemp -d
++ export XDG_DATA_HOME=/tmp/tmp.Z91tY2gtqi
++ XDG_DATA_HOME=/tmp/tmp.Z91tY2gtqi
++ DB=/tmp/tmp.Z91tY2gtqi/MedicalStore/medicalstore.db
++ chmod +x /home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.AppImage
++ /home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.AppImage --appimage-extract-and-run --smoke
+LULUS checkout gagal tidak mengubah stok
+LULUS checkout
+LULUS riwayat pesanan
+LULUS batal mengembalikan stok
+LULUS restore backup
+ORDERS=1 DATA=/tmp/tmp.Z91tY2gtqi/MedicalStore
++ xvfb-run -a timeout 120 /home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.AppImage --appimage-extract-and-run --ui-check
++ test -f /tmp/tmp.Z91tY2gtqi/MedicalStore/medicalstore.db
++ cp -r /tmp/tmp.Z91tY2gtqi/MedicalStore/shots /home/runner/work/medical-store/medical-store/shots
++ sudo apt-get install -y /home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.deb
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following NEW packages will be installed:
+  medicalstore
+0 upgraded, 1 newly installed, 0 to remove and 68 not upgraded.
+Need to get 0 B/45.9 MB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 /home/runner/work/medical-store/medical-store/out/release/MedicalStore-x64.deb medicalstore amd64 1.3.0 [45.9 MB]
+Selecting previously unselected package medicalstore.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214915 files and directories currently installed.)
+Preparing to unpack .../release/MedicalStore-x64.deb ...
+Unpacking medicalstore (1.3.0) ...
+Setting up medicalstore (1.3.0) ...
+Processing triggers for hicolor-icon-theme (0.18-2build1) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ test -f /usr/share/icons/hicolor/512x512/apps/medicalstore.png
++ medicalstore --smoke
+LULUS checkout gagal tidak mengubah stok
+LULUS checkout
+LULUS riwayat pesanan
+LULUS batal mengembalikan stok
+LULUS restore backup
+ORDERS=2 DATA=/tmp/tmp.Z91tY2gtqi/MedicalStore
++ xvfb-run -a timeout 120 medicalstore --ui-check
+++ cat /tmp/tmp.Z91tY2gtqi/MedicalStore/smoke.txt
++ test 2 = 2
++ sudo apt-get remove -y medicalstore
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages will be REMOVED:
+  medicalstore
+0 upgraded, 0 newly installed, 1 to remove and 68 not upgraded.
+After this operation, 0 B of additional disk space will be used.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 215287 files and directories currently installed.)
+Removing medicalstore (1.3.0) ...
+Processing triggers for hicolor-icon-theme (0.18-2build1) ...
++ test '!' -e /opt/medicalstore
++ test -f /tmp/tmp.Z91tY2gtqi/MedicalStore/medicalstore.db
++ docker run --rm -e CI=true -v /home/runner/work/medical-store/medical-store/out/release:/r:ro fedora:latest bash -euxc 'dnf install -y /r/MedicalStore-x64.rpm && medicalstore --smoke && dnf remove -y medicalstore && test ! -e /opt/medicalstore'
+Unable to find image 'fedora:latest' locally
+latest: Pulling from library/fedora
+8e1cce5a4d4b: Pulling fs layer
+8e1cce5a4d4b: Download complete
+4c4b1e79eb2f: Download complete
+68dc595a1976: Download complete
+8e1cce5a4d4b: Pull complete
+Digest: sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+Status: Downloaded newer image for fedora:latest
++ dnf install -y /r/MedicalStore-x64.rpm
+Updating and loading repositories:
+ Fedora 45 openh264 (From Cisco) - x86_ 100% |   4.6 KiB/s |   5.3 KiB |  00m01s
+ Fedora 45 - x86_64 - Updates           100% |   7.1 MiB/s |   9.3 MiB |  00m01s
+ Fedora 45 - x86_64                     100% |  15.0 MiB/s |  36.7 MiB |  00m02s
+Repositories loaded.
+Total size of inbound packages is 48 MiB. Need to download 4 MiB.
+After this operation, 140 MiB extra will be used (install 140 MiB, remove 0 B).
+Package                     Arch   Version           Repository        Size
+Installing:
+ medicalstore               x86_64 0:1.3.0-1         @commandline 128.1 MiB
+Installing dependencies:
+ abattis-cantarell-vf-fonts noarch 0:0.301-18.fc45   fedora       192.7 KiB
+ default-fonts-core-sans    noarch 0:4.3-3.fc45      fedora        11.9 KiB
+ fontconfig                 x86_64 0:2.18.4-1.fc45   updates        1.0 MiB
+ fonts-filesystem           noarch 1:5.0.0-4.fc45    fedora         0.0   B
+ freetype                   x86_64 0:2.14.3-3.fc45   updates      918.4 KiB
+ google-noto-fonts-common   noarch 0:20260601-3.fc45 fedora        17.7 KiB
+ google-noto-sans-vf-fonts  noarch 0:20260601-3.fc45 fedora         1.4 MiB
+ graphite2                  x86_64 0:1.3.14-22.fc45  fedora       191.4 KiB
+ harfbuzz                   x86_64 0:15.0.0-2.fc45   updates        3.5 MiB
+ libICE                     x86_64 0:1.1.2-5.fc45    fedora       198.4 KiB
+ libSM                      x86_64 0:1.2.5-5.fc45    fedora       100.9 KiB
+ libX11                     x86_64 0:1.8.13-3.fc45   fedora         1.3 MiB
+ libX11-common              noarch 0:1.8.13-3.fc45   fedora         1.1 MiB
+ libXau                     x86_64 0:1.0.12-5.fc45   fedora        72.8 KiB
+ libpng                     x86_64 2:1.6.59-1.fc45   updates      253.7 KiB
+ libxcb                     x86_64 0:1.17.0-8.fc45   fedora         1.1 MiB
+ xml-common                 noarch 0:0.6.3-70.fc45   fedora        78.4 KiB
+
+Transaction Summary:
+ Installing:        18 packages
+
+[ 1/17] fonts-filesystem-1:5.0.0-4.fc45 100% | 247.7 KiB/s |   8.7 KiB |  00m00s
+[ 2/17] default-fonts-core-sans-0:4.3-3 100% | 398.8 KiB/s |  29.1 KiB |  00m00s
+[ 3/17] xml-common-0:0.6.3-70.fc45.noar 100% | 492.9 KiB/s |  31.0 KiB |  00m00s
+[ 4/17] abattis-cantarell-vf-fonts-0:0. 100% |   1.2 MiB/s | 120.3 KiB |  00m00s
+[ 5/17] google-noto-fonts-common-0:2026 100% | 492.1 KiB/s |  16.7 KiB |  00m00s
+[ 6/17] google-noto-sans-vf-fonts-0:202 100% |   3.9 MiB/s | 613.8 KiB |  00m00s
+[ 7/17] libICE-0:1.1.2-5.fc45.x86_64    100% |   1.7 MiB/s |  79.9 KiB |  00m00s
+[ 8/17] libSM-0:1.2.5-5.fc45.x86_64     100% |   1.3 MiB/s |  44.5 KiB |  00m00s
+[ 9/17] fontconfig-0:2.18.4-1.fc45.x86_ 100% |   1.1 MiB/s | 385.2 KiB |  00m00s
+[10/17] libX11-common-0:1.8.13-3.fc45.n 100% |   4.5 MiB/s | 175.3 KiB |  00m00s
+[11/17] libXau-0:1.0.12-5.fc45.x86_64   100% |   1.0 MiB/s |  33.5 KiB |  00m00s
+[12/17] libX11-0:1.8.13-3.fc45.x86_64   100% |   5.8 MiB/s | 677.4 KiB |  00m00s
+[13/17] freetype-0:2.14.3-3.fc45.x86_64 100% |   3.2 MiB/s | 443.6 KiB |  00m00s
+[14/17] graphite2-0:1.3.14-22.fc45.x86_ 100% |   2.7 MiB/s |  94.8 KiB |  00m00s
+[15/17] libxcb-0:1.17.0-8.fc45.x86_64   100% |   1.4 MiB/s | 237.9 KiB |  00m00s
+[16/17] libpng-2:1.6.59-1.fc45.x86_64   100% |   1.5 MiB/s | 129.2 KiB |  00m00s
+[17/17] harfbuzz-0:15.0.0-2.fc45.x86_64 100% |   2.9 MiB/s |   1.3 MiB |  00m00s
+--------------------------------------------------------------------------------
+[17/17] Total                           100% |   4.3 MiB/s |   4.4 MiB |  00m01s
+Running transaction
+[ 1/20] Verify package files            100% |  35.0   B/s |  18.0   B |  00m01s
+[ 2/20] Prepare transaction             100% | 750.0   B/s |  18.0   B |  00m00s
+[ 3/20] Installing fonts-filesystem-1:5 100% | 256.5 KiB/s | 788.0   B |  00m00s
+[ 4/20] Installing libICE-0:1.1.2-5.fc4 100% |  65.0 MiB/s | 199.8 KiB |  00m00s
+[ 5/20] Installing libSM-0:1.2.5-5.fc45 100% |  49.9 MiB/s | 102.3 KiB |  00m00s
+[ 6/20] Installing abattis-cantarell-vf 100% |  63.3 MiB/s | 194.4 KiB |  00m00s
+[ 7/20] Installing libpng-2:1.6.59-1.fc 100% |  62.2 MiB/s | 254.9 KiB |  00m00s
+[ 8/20] Installing graphite2-0:1.3.14-2 100% |   8.6 MiB/s | 193.5 KiB |  00m00s
+[ 9/20] Installing freetype-0:2.14.3-3. 100% | 149.7 MiB/s | 920.1 KiB |  00m00s
+[10/20] Installing harfbuzz-0:15.0.0-2. 100% | 252.2 MiB/s |   3.5 MiB |  00m00s
+[11/20] Installing libXau-0:1.0.12-5.fc 100% |  36.3 MiB/s |  74.3 KiB |  00m00s
+[12/20] Installing libxcb-0:1.17.0-8.fc 100% |  60.1 MiB/s |   1.1 MiB |  00m00s
+[13/20] Installing libX11-common-0:1.8. 100% |  32.9 MiB/s |   1.2 MiB |  00m00s
+[14/20] Installing libX11-0:1.8.13-3.fc 100% | 224.7 MiB/s |   1.3 MiB |  00m00s
+[15/20] Installing google-noto-fonts-co 100% |  18.1 MiB/s |  18.5 KiB |  00m00s
+[16/20] Installing google-noto-sans-vf- 100% | 231.9 MiB/s |   1.4 MiB |  00m00s
+[17/20] Installing default-fonts-core-s 100% |   1.0 MiB/s |  18.2 KiB |  00m00s
+[18/20] Installing xml-common-0:0.6.3-7 100% |  19.8 MiB/s |  81.1 KiB |  00m00s
+[19/20] Installing fontconfig-0:2.18.4- 100% | 957.5 KiB/s |   1.1 MiB |  00m01s
+[20/20] Installing medicalstore-0:1.3.0 100% | 123.0   B/s | 100.0   B |  00m01s
+Warning: skipped OpenPGP checks for 1 package from repository: @commandline
+Complete!
++ medicalstore --smoke
+LULUS checkout gagal tidak mengubah stok
+LULUS checkout
+LULUS riwayat pesanan
+LULUS batal mengembalikan stok
+LULUS restore backup
+ORDERS=1 DATA=/root/.local/share/MedicalStore
++ dnf remove -y medicalstore
+After this operation, 140 MiB will be freed (install 0 B, remove 140 MiB).
+Running transaction
+Package                     Arch   Version           Repository        Size
+Removing:
+ medicalstore               x86_64 0:1.3.0-1         @commandline 128.1 MiB
+Removing unused dependencies:
+ abattis-cantarell-vf-fonts noarch 0:0.301-18.fc45   fedora       192.7 KiB
+ default-fonts-core-sans    noarch 0:4.3-3.fc45      fedora        11.9 KiB
+ fontconfig                 x86_64 0:2.18.4-1.fc45   updates        1.0 MiB
+ fonts-filesystem           noarch 1:5.0.0-4.fc45    fedora         0.0   B
+ freetype                   x86_64 0:2.14.3-3.fc45   updates      918.4 KiB
+ google-noto-fonts-common   noarch 0:20260601-3.fc45 fedora        17.7 KiB
+ google-noto-sans-vf-fonts  noarch 0:20260601-3.fc45 fedora         1.4 MiB
+ graphite2                  x86_64 0:1.3.14-22.fc45  fedora       191.4 KiB
+ harfbuzz                   x86_64 0:15.0.0-2.fc45   updates        3.5 MiB
+ libICE                     x86_64 0:1.1.2-5.fc45    fedora       198.4 KiB
+ libSM                      x86_64 0:1.2.5-5.fc45    fedora       100.9 KiB
+ libX11                     x86_64 0:1.8.13-3.fc45   fedora         1.3 MiB
+ libX11-common              noarch 0:1.8.13-3.fc45   fedora         1.1 MiB
+ libXau                     x86_64 0:1.0.12-5.fc45   fedora        72.8 KiB
+ libpng                     x86_64 2:1.6.59-1.fc45   updates      253.7 KiB
+ libxcb                     x86_64 0:1.17.0-8.fc45   fedora         1.1 MiB
+ xml-common                 noarch 0:0.6.3-70.fc45   fedora        78.4 KiB
+
+Transaction Summary:
+ Removing:          18 packages
+
+[ 1/19] Prepare transaction             100% | 391.0   B/s |  18.0   B |  00m00s
+[ 2/19] Removing medicalstore-0:1.3.0-1 100% |   3.9 KiB/s | 374.0   B |  00m00s
+[ 3/19] Removing fontconfig-0:2.18.4-1. 100% |   3.6 KiB/s | 133.0   B |  00m00s
+[ 4/19] Removing freetype-0:2.14.3-3.fc 100% |   5.4 KiB/s |  11.0   B |  00m00s
+[ 5/19] Removing default-fonts-core-san 100% |   8.5 KiB/s |  35.0   B |  00m00s
+[ 6/19] Removing google-noto-sans-vf-fo 100% |   2.9 KiB/s |   6.0   B |  00m00s
+[ 7/19] Removing libX11-0:1.8.13-3.fc45 100% |   2.4 KiB/s |   5.0   B |  00m00s
+[ 8/19] Removing abattis-cantarell-vf-f 100% |   4.9 KiB/s |  10.0   B |  00m00s
+[ 9/19] Removing libxcb-0:1.17.0-8.fc45 100% |  12.9 KiB/s | 106.0   B |  00m00s
+[10/19] Removing harfbuzz-0:15.0.0-2.fc 100% |   6.8 KiB/s |  21.0   B |  00m00s
+[11/19] Removing libSM-0:1.2.5-5.fc45.x 100% |   4.4 KiB/s |   9.0   B |  00m00s
+[12/19] Removing fonts-filesystem-1:5.0 100% |   4.9 KiB/s |   5.0   B |  00m00s
+[13/19] Removing libX11-common-0:1.8.13 100% |  10.5 KiB/s | 259.0   B |  00m00s
+[14/19] Removing google-noto-fonts-comm 100% | 666.0   B/s |   4.0   B |  00m00s
+[15/19] Removing xml-common-0:0.6.3-70. 100% |   9.3 KiB/s |  19.0   B |  00m00s
+>>> [RPM] /etc/xml/catalog saved as /etc/xml/catalog.rpmsave
+[16/19] Removing libICE-0:1.1.2-5.fc45. 100% | 391.0   B/s |   9.0   B |  00m00s
+[17/19] Removing graphite2-0:1.3.14-22. 100% | 466.0   B/s |  14.0   B |  00m00s
+[18/19] Removing libXau-0:1.0.12-5.fc45 100% |   4.9 KiB/s |  10.0   B |  00m00s
+[19/19] Removing libpng-2:1.6.59-1.fc45 100% | 400.0   B/s |   8.0   B |  00m00s
+Complete!
++ test '!' -e /opt/medicalstore

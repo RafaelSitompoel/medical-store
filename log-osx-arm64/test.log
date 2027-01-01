@@ -1,0 +1,65 @@
++++ dirname ./installer/macos/test.sh
+++ cd ./installer/macos/../..
+++ pwd
++ ROOT=/Users/runner/work/medical-store/medical-store
+++ ls /Users/runner/work/medical-store/medical-store/out/release/MedicalStore-AppleSilicon-arm64.dmg
++ DMG=/Users/runner/work/medical-store/medical-store/out/release/MedicalStore-AppleSilicon-arm64.dmg
++ export CI=true MEDICALSTORE_DATA=
++ CI=true
++ MEDICALSTORE_DATA=
++ export 'HOME_DATA=/Users/runner/Library/Application Support/MedicalStore'
++ HOME_DATA='/Users/runner/Library/Application Support/MedicalStore'
+++ mktemp -d
++ MNT=/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ikb9DpdR2Q
+++ mktemp -d
++ APPS=/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm
++ hdiutil attach /Users/runner/work/medical-store/medical-store/out/release/MedicalStore-AppleSilicon-arm64.dmg -nobrowse -mountpoint /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ikb9DpdR2Q
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $C0FD3AC1
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $B6CD9D9B
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $5529CB18
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_APFS : 4)…
+         disk image (Apple_APFS : 4): verified   CRC32 $C334D410
+Checksumming  (Apple_Free : 5)…
+                    (Apple_Free : 5): verified   CRC32 $00000000
+Checksumming GPT Partition Data (Backup GPT Table : 6)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $5529CB18
+Checksumming GPT Header (Backup GPT Header : 7)…
+  GPT Header (Backup GPT Header : 7): verified   CRC32 $5951526A
+verified   CRC32 $5F411782
+/dev/disk5          	GUID_partition_scheme          	
+/dev/disk5s1        	Apple_APFS                     	
+/dev/disk6          	EF57347C-0000-11AA-AA11-0030654	
+/dev/disk6s1        	41504653-0000-11AA-AA11-0030654	/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ikb9DpdR2Q
++ cp -R /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ikb9DpdR2Q/MedicalStore.app /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm/
++ hdiutil detach /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ikb9DpdR2Q
+"disk5" ejected.
++ BIN=/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm/MedicalStore.app/Contents/MacOS/MedicalStore
++ test -f /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm/MedicalStore.app/Contents/Resources/application.icns
++ /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm/MedicalStore.app/Contents/MacOS/MedicalStore --smoke
+LULUS checkout gagal tidak mengubah stok
+LULUS checkout
+LULUS riwayat pesanan
+LULUS batal mengembalikan stok
+LULUS restore backup
+ORDERS=1 DATA=/Users/runner/Library/Application Support/MedicalStore
++ PID=1652
++ /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm/MedicalStore.app/Contents/MacOS/MedicalStore --ui-check
++ wait 1652
++ sleep 120
++ /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm/MedicalStore.app/Contents/MacOS/MedicalStore --smoke
+LULUS checkout gagal tidak mengubah stok
+LULUS checkout
+LULUS riwayat pesanan
+LULUS batal mengembalikan stok
+LULUS restore backup
+ORDERS=2 DATA=/Users/runner/Library/Application Support/MedicalStore
+++ cat '/Users/runner/Library/Application Support/MedicalStore/smoke.txt'
++ test 2 = 2
++ rm -rf /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.yuE2q8BlXm/MedicalStore.app
++ test -f '/Users/runner/Library/Application Support/MedicalStore/medicalstore.db'
++ kill 1652

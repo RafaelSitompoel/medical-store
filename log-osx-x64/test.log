@@ -1,0 +1,249 @@
++++ dirname ./installer/macos/test.sh
+++ cd ./installer/macos/../..
+++ pwd
++ ROOT=/Users/runner/work/medical-store/medical-store
+++ ls /Users/runner/work/medical-store/medical-store/out/release/MedicalStore-Intel-x64.dmg
++ DMG=/Users/runner/work/medical-store/medical-store/out/release/MedicalStore-Intel-x64.dmg
++ export CI=true MEDICALSTORE_DATA=
++ CI=true
++ MEDICALSTORE_DATA=
++ export 'HOME_DATA=/Users/runner/Library/Application Support/MedicalStore'
++ HOME_DATA='/Users/runner/Library/Application Support/MedicalStore'
+++ mktemp -d
++ MNT=/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.9VN06q7izO
+++ mktemp -d
++ APPS=/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF
++ hdiutil attach /Users/runner/work/medical-store/medical-store/out/release/MedicalStore-Intel-x64.dmg -nobrowse -mountpoint /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.9VN06q7izO
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $F0FB1B88
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $83A5FD37
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $935F3B7E
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_APFS : 4)…
+         disk image (Apple_APFS : 4): verified   CRC32 $429797FD
+Checksumming  (Apple_Free : 5)…
+                    (Apple_Free : 5): verified   CRC32 $00000000
+Checksumming GPT Partition Data (Backup GPT Table : 6)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $935F3B7E
+Checksumming GPT Header (Backup GPT Header : 7)…
+  GPT Header (Backup GPT Header : 7): verified   CRC32 $DD41EC08
+verified   CRC32 $287E81C4
+/dev/disk2          	GUID_partition_scheme          	
+/dev/disk2s1        	Apple_APFS                     	
+/dev/disk3          	EF57347C-0000-11AA-AA11-0030654	
+/dev/disk3s1        	41504653-0000-11AA-AA11-0030654	/private/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.9VN06q7izO
++ cp -R /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.9VN06q7izO/MedicalStore.app /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF/
++ hdiutil detach /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.9VN06q7izO
+"disk2" ejected.
++ BIN=/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF/MedicalStore.app/Contents/MacOS/MedicalStore
++ test -f /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF/MedicalStore.app/Contents/Resources/application.icns
++ /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF/MedicalStore.app/Contents/MacOS/MedicalStore --smoke
+LULUS checkout gagal tidak mengubah stok
+LULUS checkout
+LULUS riwayat pesanan
+LULUS batal mengembalikan stok
+LULUS restore backup
+ORDERS=1 DATA=/Users/runner/Library/Application Support/MedicalStore
++ PID=2226
++ /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF/MedicalStore.app/Contents/MacOS/MedicalStore --ui-check
++ wait 2226
++ sleep 120
+Error compiling MSL shader: #include <metal_stdlib>
+#include <simd/simd.h>
+using namespace metal;
+struct Inputs {
+    float2 position  [[attribute(0)]];
+    float4 color  [[attribute(1)]];
+};
+struct Outputs {
+    float4 sk_Position [[position]];
+    float4 vcolor_Stage0  [[user(locn0)]];
+    float sk_PointSize [[point_size]];
+};
+struct uniformBuffer {
+    float4 sk_RTAdjust;
+};
+struct Globals {
+    constant uniformBuffer* _anonInterface0;
+};
+
+
+vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+    Globals globalStruct{&_anonInterface0};
+    thread Globals* _globals = &globalStruct;
+    (void)_globals;
+    Outputs _outputStruct;
+    thread Outputs* _out = &_outputStruct;
+    _out->vcolor_Stage0 = _in.color;
+    _out->sk_Position = float4(_in.position.x, _in.position.y, 0.0, 1.0);
+    _out->sk_Position = float4(_out->sk_Position.xy * _globals->_anonInterface0->sk_RTAdjust.xz + _out->sk_Position.ww * _globals->_anonInterface0->sk_RTAdjust.yw, 0.0, _out->sk_Position.w);
+    _out->sk_Position.y = -_out->sk_Position.y;
+    return *_out;
+}
+
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 300 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 300 ms}
+Error compiling MSL shader: #include <metal_stdlib>
+#include <simd/simd.h>
+using namespace metal;
+struct Inputs {
+    float4 vcolor_Stage0  [[user(locn0)]];
+};
+struct Outputs {
+    float4 sk_FragColor [[color(0)]];
+};
+struct uniformBuffer {
+    float4 sk_RTAdjust;
+};
+struct Globals {
+    constant uniformBuffer* _anonInterface0;
+};
+fragment Outputs fragmentMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+    Globals globalStruct{&_anonInterface0};
+    thread Globals* _globals = &globalStruct;
+    (void)_globals;
+    Outputs _outputStruct;
+    thread Outputs* _out = &_outputStruct;
+    float4 outputColor_Stage0;
+    {
+        outputColor_Stage0 = _in.vcolor_Stage0;
+    }
+    {
+        _out->sk_FragColor = outputColor_Stage0;
+    }
+    return *_out;
+}
+
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 300 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 300 ms}
+Error compiling MSL shader: #include <metal_stdlib>
+#include <simd/simd.h>
+using namespace metal;
+struct Inputs {
+    float2 position  [[attribute(0)]];
+    float2 localCoord  [[attribute(1)]];
+};
+struct Outputs {
+    float4 sk_Position [[position]];
+    float2 vlocalCoord_Stage0  [[user(locn0)]];
+    float sk_PointSize [[point_size]];
+};
+struct uniformBuffer {
+    float4 sk_RTAdjust;
+};
+struct Globals {
+    constant uniformBuffer* _anonInterface0;
+};
+
+
+vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+    Globals globalStruct{&_anonInterface0};
+    thread Globals* _globals = &globalStruct;
+    (void)_globals;
+    Outputs _outputStruct;
+    thread Outputs* _out = &_outputStruct;
+    _out->vlocalCoord_Stage0 = _in.localCoord;
+    _out->sk_Position = float4(_in.position.x, _in.position.y, 0.0, 1.0);
+    _out->sk_Position = float4(_out->sk_Position.xy * _globals->_anonInterface0->sk_RTAdjust.xz + _out->sk_Position.ww * _globals->_anonInterface0->sk_RTAdjust.yw, 0.0, _out->sk_Position.w);
+    _out->sk_Position.y = -_out->sk_Position.y;
+    return *_out;
+}
+
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 300 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 300 ms}
+Error compiling MSL shader: #include <metal_stdlib>
+#include <simd/simd.h>
+using namespace metal;
+struct Inputs {
+    float2 vlocalCoord_Stage0  [[user(locn0)]];
+};
+struct Outputs {
+    float4 sk_FragColor [[color(0)]];
+};
+struct uniformBuffer {
+    float4 sk_RTAdjust;
+};
+struct Globals {
+    constant uniformBuffer* _anonInterface0;
+    texture2d<float> uTextureSampler_0_Stage0;
+    sampler uTextureSampler_0_Stage0Smplr;
+};
+
+fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<float> uTextureSampler_0_Stage0[[texture(0)]], sampler uTextureSampler_0_Stage0Smplr[[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+    Globals globalStruct{&_anonInterface0, uTextureSampler_0_Stage0, uTextureSampler_0_Stage0Smplr};
+    thread Globals* _globals = &globalStruct;
+    (void)_globals;
+    Outputs _outputStruct;
+    thread Outputs* _out = &_outputStruct;
+    float4 outputColor_Stage0;
+    {
+        outputColor_Stage0 = float4(1.0);
+        float2 texCoord;
+        texCoord = _in.vlocalCoord_Stage0;
+        outputColor_Stage0 = _globals->uTextureSampler_0_Stage0.sample(_globals->uTextureSampler_0_Stage0Smplr, texCoord);
+    }
+    {
+        _out->sk_FragColor = outputColor_Stage0;
+    }
+    return *_out;
+}
+
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 300 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 300 ms}
+Error compiling MSL shader: #include <metal_stdlib>
+#include <simd/simd.h>
+using namespace metal;
+struct Inputs {
+    float2 vTextureCoords_Stage0  [[user(locn0)]];
+    float vTexIndex_Stage0  [[user(locn1)]];
+    float4 vinColor_Stage0  [[user(locn2)]];
+};
+struct Outputs {
+    float4 sk_FragColor [[color(0)]];
+};
+struct uniformBuffer {
+    float4 sk_RTAdjust;
+    float2 uAtlasSizeInv_Stage0;
+};
+struct Globals {
+    constant uniformBuffer* _anonInterface0;
+    texture2d<float> uTextureSampler_0_Stage0;
+    sampler uTextureSampler_0_Stage0Smplr;
+};
+
+
+
+fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<float> uTextureSampler_0_Stage0[[texture(0)]], sampler uTextureSampler_0_Stage0Smplr[[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+    Globals globalStruct{&_anonInterface0, uTextureSampler_0_Stage0, uTextureSampler_0_Stage0Smplr};
+    thread Globals* _globals = &globalStruct;
+    (void)_globals;
+    Outputs _outputStruct;
+    thread Outputs* _out = &_outputStruct;
+    float4 outputColor_Stage0;
+    float4 outputCoverage_Stage0;
+    {
+        outputColor_Stage0 = _in.vinColor_Stage0;
+        float4 texColor;
+        {
+            texColor = _globals->uTextureSampler_0_Stage0.sample(_globals->uTextureSampler_0_Stage0Smplr, _in.vTextureCoords_Stage0).xxxx;
+        }
+        outputCoverage_Stage0 = texColor;
+    }
+    {
+        _out->sk_FragColor = outputColor_Stage0 * outputCoverage_Stage0;
+    }
+    return *_out;
+}
+
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 300 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 300 ms}
++ /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF/MedicalStore.app/Contents/MacOS/MedicalStore --smoke
+LULUS checkout gagal tidak mengubah stok
+LULUS checkout
+LULUS riwayat pesanan
+LULUS batal mengembalikan stok
+LULUS restore backup
+ORDERS=2 DATA=/Users/runner/Library/Application Support/MedicalStore
+++ cat '/Users/runner/Library/Application Support/MedicalStore/smoke.txt'
++ test 2 = 2
++ rm -rf /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hPf9mRKShF/MedicalStore.app
++ test -f '/Users/runner/Library/Application Support/MedicalStore/medicalstore.db'
++ kill 2226

@@ -1,0 +1,54 @@
+  Determining projects to restore...
+  Restored D:\a\medical-store\medical-store\desktop\MedicalStore.Core\MedicalStore.Core.csproj (in 11.12 sec).
+  Restored D:\a\medical-store\medical-store\desktop\MedicalStore.LocalApi\MedicalStore.LocalApi.csproj (in 11.12 sec).
+  Restored D:\a\medical-store\medical-store\desktop\MedicalStore.App\MedicalStore.App.csproj (in 11.12 sec).
+  MedicalStore.Core -> D:\a\medical-store\medical-store\desktop\MedicalStore.Core\bin\Release\net10.0\MedicalStore.Core.dll
+  MedicalStore.LocalApi -> D:\a\medical-store\medical-store\desktop\MedicalStore.LocalApi\bin\Release\net10.0\MedicalStore.LocalApi.dll
+  MedicalStore.App -> D:\a\medical-store\medical-store\desktop\MedicalStore.App\bin\Release\net10.0\win-x64\MedicalStore.dll
+  MedicalStore.App -> D:\a\medical-store\medical-store\out\win-x64\
+Chocolatey v2.8.0
+Installing the following packages:
+nsis
+By installing, you accept licenses for the packages.
+Downloading package from source 'https://community.chocolatey.org/api/v2/'
+
+nsis.install v3.13.0 [Approved]
+nsis.install package files install completed. Performing other installation steps.
+Installing nsis.install...
+nsis.install has been installed.
+  nsis.install can be automatically uninstalled.
+ The install of nsis.install was successful.
+  Deployed to 'C:\Program Files (x86)\NSIS'
+Downloading package from source 'https://community.chocolatey.org/api/v2/'
+
+nsis v3.13.0 [Approved]
+nsis package files install completed. Performing other installation steps.
+ The install of nsis was successful.
+  Deployed to 'C:\ProgramData\chocolatey\lib\nsis'
+
+Chocolatey installed 2/2 packages. 
+ See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+Command line defined: "VERSION=1.3.0"
+Command line defined: "PUBLISH=D:\a\medical-store\medical-store\out\win-x64"
+Command line defined: "FILELIST=D:\a\medical-store\medical-store\out\uninstall-files.nsh"
+Command line defined: "OUTFILE=D:\a\medical-store\medical-store\out\release\MedicalStore-Setup-x64.exe"
+Processing config: C:\Program Files (x86)\NSIS\nsisconf.nsh
+Processing script file: "D:\a\medical-store\medical-store\installer\windows\MedicalStore.nsi" (ACP)
+
+Processed 1 file, writing output (x86-unicode):
+
+Output: "D:\a\medical-store\medical-store\out\release\MedicalStore-Setup-x64.exe"
+Install: 4 pages (256 bytes), 1 section (2072 bytes), 1181 instructions (33068 bytes), 629 strings (33266 bytes), 1 language table (298 bytes).
+Uninstall: 3 pages (256 bytes), 1 section (2072 bytes), 649 instructions (18172 bytes), 519 strings (31982 bytes), 1 language table (254 bytes).
+Datablock optimizer saved 1350 KiB (~0.9%).
+
+Using lzma (compress whole) compression.
+
+EXE header size:               82432 / 38912 bytes
+Install code:                          (69424 bytes)
+Install data:                          (139189854 bytes)
+Uninstall code+data:                   (114202 bytes)
+Compressed data:            43903234 / 139373480 bytes
+CRC (0xCFB4603C):                  4 / 4 bytes
+
+Total size:                 43985670 / 139412396 bytes (31.5%)

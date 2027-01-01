@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  Restored /Users/runner/work/medical-store/medical-store/desktop/MedicalStore.LocalApi/MedicalStore.LocalApi.csproj (in 3.34 sec).
+  Restored /Users/runner/work/medical-store/medical-store/desktop/MedicalStore.Core/MedicalStore.Core.csproj (in 3.34 sec).
+  Restored /Users/runner/work/medical-store/medical-store/desktop/MedicalStore.App/MedicalStore.App.csproj (in 5.78 sec).
+  MedicalStore.Core -> /Users/runner/work/medical-store/medical-store/desktop/MedicalStore.Core/bin/Release/net10.0/MedicalStore.Core.dll
+  MedicalStore.LocalApi -> /Users/runner/work/medical-store/medical-store/desktop/MedicalStore.LocalApi/bin/Release/net10.0/MedicalStore.LocalApi.dll
+  MedicalStore.App -> /Users/runner/work/medical-store/medical-store/desktop/MedicalStore.App/bin/Release/net10.0/osx-arm64/MedicalStore.dll
+  MedicalStore.App -> /Users/runner/work/medical-store/medical-store/out/osx-arm64/
+/Users/runner/work/medical-store/medical-store/out/dmg-osx-arm64/MedicalStore.app: replacing existing signature
+created: /Users/runner/work/medical-store/medical-store/out/release/MedicalStore-AppleSilicon-arm64.dmg

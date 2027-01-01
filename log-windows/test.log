@@ -1,0 +1,40 @@
+LULUS MedicalStore-Setup-x64.exe /S (exit 0)
+LULUS terpasang di Program Files
+LULUS uninstaller ada
+LULUS shortcut Desktop
+LULUS shortcut Start Menu
+LULUS terdaftar di Installed Apps
+LULUS EXE memiliki ikon
+LULUS pengguna biasa bisa menulis data
+LULUS MedicalStore.exe --smoke (exit 0)
+LULUS database di ProgramData
+LULUS tidak ada database di Program Files
+LULUS MedicalStore.exe --ui-check (exit 0)
+LULUS MedicalStore.exe --smoke (exit 0)
+LULUS data bertahan setelah aplikasi dibuka ulang
+LULUS MedicalStore-Setup-x64.exe /S (exit 0)
+LULUS MedicalStore.exe --smoke (exit 0)
+LULUS update mempertahankan data
+LULUS MedicalStore-Setup-x64.exe /S /RELAUNCH (exit 0)
+LULUS aplikasi dibuka kembali setelah update
+LULUS MedicalStore.exe --smoke (exit 0)
+LULUS database aman setelah update
+LULUS Uninstall MedicalStore.exe /S (exit 0)
+LULUS folder program terhapus
+LULUS entri Installed Apps terhapus
+LULUS shortcut terhapus
+LULUS Uninstall Application mempertahankan data
+LULUS MedicalStore-Setup-x64.exe /S (exit 0)
+LULUS MedicalStore.exe --smoke (exit 0)
+LULUS install ulang membaca data lama
+LULUS Uninstall MedicalStore.exe /S /ALL (exit 0)
+LULUS folder program terhapus
+LULUS entri Installed Apps terhapus
+LULUS shortcut terhapus
+LULUS Uninstall Everything menghapus data
+LULUS MedicalStore-Setup-x64.exe /S (exit 0)
+LULUS install bersih setelah hapus total
+LULUS Uninstall MedicalStore.exe /S /ALL (exit 0)
+LULUS folder program terhapus
+LULUS entri Installed Apps terhapus
+LULUS shortcut terhapus
