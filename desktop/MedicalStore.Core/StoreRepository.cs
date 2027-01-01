@@ -7,7 +7,7 @@ namespace MedicalStore.Core;
 public partial class StoreRepository(AppPaths paths)
 {
     private static readonly string[] Tables = ["products", "cart", "orders", "settings"];
-    private const int SchemaVersion = 3;
+    private const int SchemaVersion = 4;
     private const string ProductColumns = """
         p.id, p.name, p.category, p.price, p.stock, p.description, p.prescription,
         (SELECT COALESCE(SUM(CAST(s.value AS INTEGER)),0) FROM settings s JOIN orders o
@@ -91,6 +91,8 @@ public partial class StoreRepository(AppPaths paths)
         Add("orders", "paid", "TEXT NOT NULL DEFAULT ''");
         Add("orders", "note", "TEXT NOT NULL DEFAULT ''");
         Exec(c, t, """
+            CREATE TABLE IF NOT EXISTS drug_reference(ndc TEXT PRIMARY KEY, name TEXT NOT NULL, generic TEXT NOT NULL,
+              form TEXT NOT NULL, ingredients TEXT NOT NULL, labeler TEXT NOT NULL, fetched TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS categories(name TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS users(username TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, role TEXT NOT NULL,
               active INTEGER NOT NULL DEFAULT 1, failed INTEGER NOT NULL DEFAULT 0, locked TEXT NOT NULL DEFAULT '');

@@ -55,8 +55,52 @@ public record OrderItem(Order Order)
 }
 
 public partial class MainViewModel(StoreRepository repository, AppPaths paths,
-    Updater updater, Connectivity connectivity, LocalApiHost localApi, SyncService syncService) : ObservableObject
+    Updater updater, Connectivity connectivity, LocalApiHost localApi, SyncService syncService, DrugReference reference) : ObservableObject
 {
+    public ObservableCollection<DrugInfo> References { get; } = [];
+    [ObservableProperty] private string _referenceSearch = "";
+    [ObservableProperty] private string _referenceStatus = "Menunggu koneksi internet…";
+    private DateTime _nextReference = DateTime.MinValue;
+    private DateTime _nextUpdateCheck = DateTime.MinValue;
+    private bool _startup = true;
+
+    partial void OnReferenceSearchChanged(string value) => _ = Guard(ListReference);
+
+    private async Task ListReference()
+    {
+        var list = await repository.ReferenceAsync(ReferenceSearch);
+        References.Clear();
+        foreach (var d in list) References.Add(d);
+    }
+
+    [RelayCommand]
+    public async Task RefreshReferenceAsync()
+    {
+        _nextReference = DateTime.Now.AddMinutes(15);
+        try
+        {
+            var count = await reference.FetchRandomAsync();
+            ReferenceStatus = $"{count} data diambil dari openFDA pada {DateTime.Now:HH:mm}. Berikutnya otomatis 15 menit lagi.";
+        }
+        catch (StoreException e)
+        {
+            paths.Log(e.Message);
+            ReferenceStatus = "Gagal mengambil data; dicoba lagi otomatis. Data lama tetap ditampilkan.";
+        }
+        await Guard(ListReference);
+    }
+
+    /// <summary>Saat aplikasi dibuka: pasang versi baru tanpa diminta. Dicoba sekali per versi agar tidak berulang.</summary>
+    private Task AutoUpdate() => Guard(async () =>
+    {
+        if (_update is null || !OperatingSystem.IsWindows() || Environment.GetEnvironmentVariable("CI") == "true" ||
+            Environment.GetCommandLineArgs().Contains("--ui-check")) return;
+        if (await repository.GetSettingAsync("autoUpdateTried") == _update.Version) return;
+        await repository.SetSettingAsync("autoUpdateTried", _update.Version);
+        Page = 4;
+        await UpdateNow();
+    });
+
     public Action OpenAdmin { get; set; } = () => { };
     [RelayCommand] private void Admin() => OpenAdmin();
 
@@ -96,6 +140,7 @@ public partial class MainViewModel(StoreRepository repository, AppPaths paths,
             UpdateHistory.Clear();
             foreach (var line in history.Split('\n')) UpdateHistory.Add(line);
         });
+        await Guard(ListReference);
         _ = MonitorAsync();
         _ = syncService.RunAsync();
         return apiOk;
@@ -105,15 +150,21 @@ public partial class MainViewModel(StoreRepository repository, AppPaths paths,
 
     private async Task MonitorAsync()
     {
-        var first = true;
         while (true)
         {
             var local = localApi.Address is { } a && await connectivity.ReachableAsync(a + "/api/health");
             var internet = await connectivity.ReachableAsync(Connectivity.InternetProbe);
             LocalStatus = local ? $"Local API: aktif ({localApi.Address})" : "Local API: tidak aktif";
             InternetStatus = internet ? "Internet: Online" : "Internet: Offline";
-            if (first && internet) await CheckUpdate(silent: true);
-            if (internet) first = false;
+            if (internet && DateTime.Now >= _nextUpdateCheck)
+            {
+                _nextUpdateCheck = DateTime.Now.AddHours(6);
+                await CheckUpdate(silent: true);
+                // di tengah pemakaian hanya diberi tahu; dipasang saat aplikasi dibuka lagi
+                if (_startup) await AutoUpdate();
+                _startup = false;
+            }
+            if (internet && DateTime.Now >= _nextReference) await RefreshReferenceAsync();
             if (internet && !_wasOnline) syncService.Trigger();
             _wasOnline = internet;
             var url = await repository.GetSettingAsync("catalogUrl");

@@ -58,6 +58,20 @@ public partial class StoreRepository
         return rows;
     });
 
+    public Task SaveReferenceAsync(IEnumerable<DrugInfo> drugs) => Write((c, t) =>
+    {
+        foreach (var d in drugs)
+            Exec(c, t, "INSERT OR REPLACE INTO drug_reference VALUES($p0,$p1,$p2,$p3,$p4,$p5,$p6)",
+                d.Ndc, d.Name, d.Generic, d.Form, d.Ingredients, d.Labeler, Now());
+        // simpan 500 data terbaru saja
+        Exec(c, t, "DELETE FROM drug_reference WHERE rowid NOT IN (SELECT rowid FROM drug_reference ORDER BY rowid DESC LIMIT 500)");
+    });
+
+    public async Task<List<DrugInfo>> ReferenceAsync(string search = "") =>
+        (await QueryAsync("SELECT ndc,name,generic,form,ingredients,labeler FROM drug_reference " +
+            "WHERE instr(lower(name || ' ' || generic || ' ' || ingredients), lower($p0)) > 0 OR $p0 = '' ORDER BY rowid DESC LIMIT 100", search.Trim()))
+        .Select(r => new DrugInfo(r[0], r[1], r[2], r[3], r[4], r[5])).ToList();
+
     public Task LogAsync(string user, string action, string detail) => Write((c, t) => Audit(c, t, user, action, detail));
     public Task NotifyAsync(string message) => Write((c, t) => Note(c, t, message));
     public Task MarkSeenAsync() => Write((c, t) => Exec(c, t, "UPDATE notifications SET seen=1"));

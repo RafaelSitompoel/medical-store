@@ -29,6 +29,7 @@ public partial class App : Application
                 .AddSingleton<Connectivity>()
                 .AddSingleton<LocalApiHost>()
                 .AddSingleton<AdminService>()
+                .AddSingleton<DrugReference>()
                 .AddSingleton<SyncService>()
                 .AddSingleton<AdminViewModel>()
                 .AddSingleton<MainViewModel>()
@@ -73,7 +74,8 @@ public partial class App : Application
                             bitmap.Render(w);
                             bitmap.Save(Path.Combine(shots, name.Replace(" ", "-").Replace("&", "dan") + ".png"));
                         }
-                        for (var i = 0; i < 4; i++) { vm.Page = i; await Task.Delay(500); Snapshot(window, "toko-" + i); }
+                        await vm.RefreshReferenceAsync();
+                        for (var i = 0; i < 5; i++) { vm.Page = i; await Task.Delay(500); Snapshot(window, "toko-" + i); }
                         if (Environment.GetEnvironmentVariable("CI") == "true")
                         {
                             vm.OpenAdmin();
